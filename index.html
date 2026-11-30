@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#fff1f4">
+<meta name="description" content="Create a personalized surprise page in 2 minutes and send it as a link. No sign-up.">
+<title>LoveNote — Personalized digital gifts that feel real</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap">
+<link rel="stylesheet" href="/css/main.css?v=blush-1"></head><body>
+<div id="site-header"></div>
+<nav class="chips" id="chips" aria-label="Occasions"></nav>
+<main class="container">
+<section class="hero2" style="margin:0">
+  <div><small style="letter-spacing:.2em;font-weight:600;color:var(--rose)">NO SIGN-UP · SENT AS ONE LINK</small>
+    <h1>A little gift. <em>A whole lot of feeling.</em></h1>
+    <p>Birthdays, proposals, apologies, anniversaries and more. Build it on your phone, watch it free, pay once by UPI.</p>
+    <h3 style="margin-top:22px">Who is it for?</h3>
+    <form class="cta-row" id="start" action="/birthday"><input id="who" name="name" placeholder="Their name" maxlength="80" aria-label="Their name"><button>Make the gift</button></form>
+    <p class="hint" style="margin-top:10px">₹199, paid once. Live for 90 days.</p></div>
+  <div class="tag" aria-hidden="true"><div class="bow">🎀</div><small>for</small><div class="for" id="tagname">Ananya</div><small>with love</small><ul><li>a bow to pull</li><li>a cake to cut</li><li>your letter, tap to turn back</li></ul></div>
+</section>
+<section id="gifts" class="reveal"><h2>Find their kind of magic</h2><p>Explore the keepsake collection. Birthday Magic is ready to personalize.</p><div class="occ" id="occ"></div></section>
+<section id="how" class="reveal"><h2>Three steps, all on your phone</h2><div class="grid steps">
+  <div class="card"><h3>Fill it in</h3><p>Their name, a few photos and a letter.</p></div>
+  <div class="card"><h3>Watch it free, then pay ₹199</h3><p>Walk through the whole gift first. Pay by UPI only if you like it.</p></div>
+  <div class="card"><h3>Send the link</h3><p>On WhatsApp or anywhere. It stays live for 90 days.</p></div></div></section>
+<section id="faq" class="faq reveal"><h2>Ask us anything before you pay</h2>
+  <details><summary>Can I see it before I pay?</summary><p>Yes. Every gift has a free preview with your own names and photos, exactly as they will see it. You pay only when you are happy with it.</p></details>
+  <details><summary>Do I need an account?</summary><p>No. There is no sign-up and no password. You get a private link when you pay.</p></details>
+  <details><summary>How do I send it to them?</summary><p>After payment you get one link. Copy it or share it on WhatsApp.</p></details>
+  <details><summary>How long does it stay live?</summary><p>90 days from the day you pay.</p></details>
+  <details><summary>Can it open at exactly midnight?</summary><p>Yes. On the birthday gift, pick their birthday and choose "keep it locked until 12:00 am". Until then they see a countdown and nothing else.</p></details>
+  <details><summary>Who else can see our photos?</summary><p>Photos are stored privately and are only shown through your gift link. Anyone who has the link can open the gift, so send it only to the person it is for.</p></details>
+  <details><summary>Money left my account but I didn't get a link</summary><p>Don't pay again. Open <a href="/find" style="color:var(--rose);background:none;padding:0;box-shadow:none;display:inline">Find my link</a> and enter your payment ID, or look under "Gifts on this device" if you paid from the same phone.</p></details>
+</section>
+<section class="help-box reveal"><h3>Make a wish first.</h3><p>Ready the moment you pay.</p><a class="btn" href="/birthday">Make a birthday gift</a></section>
+</main>
+<div id="site-footer"></div>
+<script src="/js/common.js"></script>
+<script>
+$('#chips').innerHTML=OCCASIONS.map(([id,n,,,r])=>r?`<a href="/${id}">${n}</a>`:`<a class="soon" href="#gifts">${n} <em>soon</em></a>`).join('');
+$('#occ').innerHTML=OCCASIONS.map(([id,n,e,d,r])=>`<a class="card${r?'':' soon'}" ${r?`href="/${id}"`:''}><div class="art art-${id}"><span class="art-kicker">LOVE NOTE · KEEPSAKES</span><span class="art-symbol">${e}</span><strong>${n}</strong><span class="art-caption">A little piece of your heart</span></div><h3>${n}</h3><p>${d}</p>${r?'<span class="pr">₹199</span>':'<span class="pill">coming soon</span>'}</a>`).join('');
+$('#who').addEventListener('input',e=>$('#tagname').textContent=e.target.value.trim()||'Ananya');
+</script></body></html>

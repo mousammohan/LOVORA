@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>LoveNote Admin</title>
+<link rel="stylesheet" href="/css/main.css?v=blush-1">
+<style>
+body{max-width:1040px;margin:auto;padding:24px}
+.tabs{display:flex;gap:8px;margin:18px 0;flex-wrap:wrap}.tabs button{background:var(--blush);color:var(--rose-dark)}.tabs button.on{background:var(--rose);color:#fff}
+.stats{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:18px}.stats div{background:var(--bg);border:1px solid var(--line);font-weight:600;padding:18px;border-radius:16px;flex:1;min-width:150px}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.scroll{overflow:auto}.bar{display:flex;gap:10px;flex-wrap:wrap}.bar input,.bar select{width:auto;flex:1;min-width:160px}
+.panel{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:18px}
+.mini{padding:7px 12px!important;font-size:13px!important}.danger{background:var(--err)!important}
+.song{display:grid;grid-template-columns:1fr auto;gap:8px 14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.song audio{width:100%;height:34px;grid-column:1/-1}.song b{display:block}.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.bar .check input{flex:none;min-width:0;width:auto}.off{opacity:.55}.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 16px}
+.note{font-size:13px;color:var(--muted)}label{font-weight:600;font-size:14px}
+[hidden]{display:none!important}
+</style></head><body>
+<a href="/" style="background:none;color:var(--rose);padding:0;box-shadow:none;text-decoration:none">← LoveNote</a>
+<h1 style="font-size:40px;margin-top:8px">Admin</h1>
+<p id="status" role="status">Loading…</p>
+
+<div id="gate" hidden class="panel"><h2>Admin sign in</h2>
+  <form id="lf"><input name="e" type="email" placeholder="Email" autocomplete="username" required><input name="p" type="password" placeholder="Password" autocomplete="current-password" required><button>Sign in</button></form></div>
+
+<div id="app" hidden>
+  <div class="tabs" role="tablist"><button data-t="gifts" class="on">Gifts</button><button data-t="songs">Songs</button><button data-t="templates">Templates</button><button id="out" class="secondary" style="margin-left:auto">Sign out</button></div>
+
+  <section id="t-gifts" style="margin:0">
+    <div class="stats" id="stats"></div>
+    <div class="bar"><input id="search" placeholder="Search gift name"><select id="filter"><option value="">All statuses</option><option>paid</option><option>pending</option></select></div>
+    <div class="scroll"><table><thead><tr><th>Gift</th><th>Status</th><th>Amount</th><th>Song</th><th>Expires</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+    <p class="note">Latest 500 gifts. Not an accounting statement.</p>
+  </section>
+
+  <section id="t-songs" hidden style="margin:0">
+    <div class="panel"><h3 id="sf-title">Add a song</h3>
+      <form id="sf">
+        <div class="grid2"><div><label>Title<input name="title" maxlength="120" required></label></div><div><label>Artist <span class="hint">(optional)</span><input name="artist" maxlength="120"></label></div></div>
+        <label>Audio file <span class="hint">MP3, M4A or OGG, up to 15 MB</span><input name="file" type="file" accept="audio/mpeg,audio/mp4,audio/x-m4a,audio/ogg,.mp3,.m4a,.ogg"></label>
+        <label>…or paste an https:// link <span class="hint">(direct audio file URL)</span><input name="url" type="url" maxlength="500" placeholder="https://"></label>
+        <label>Available on templates</label><div id="sf-tpl" class="bar" style="margin:6px 0 16px"></div>
+        <label class="check"><input type="checkbox" name="active" checked><span>Show in the buyer's song picker</span></label>
+        <div class="actions"><button id="sf-save">Save song</button><button type="button" id="sf-cancel" class="secondary" hidden>Cancel edit</button></div>
+        <p class="note" style="margin-top:12px">Only upload music you have the right to use commercially. Copyrighted film songs can get your site taken down; use licensed or royalty-free tracks.</p>
+      </form></div>
+    <div id="songs"></div>
+  </section>
+
+  <section id="t-templates" hidden style="margin:0"><div id="tpls"></div>
+    <p class="note">Turning a template off blocks new purchases only. Existing gifts keep working. A new price applies to new orders only.</p></section>
+</div>
+
+<div id="toasts" role="status" aria-live="polite"></div>
+<script>
+const $=s=>document.querySelector(s);
+let tok='';try{tok=sessionStorage.getItem('admintoken')||''}catch{}
+let S={gifts:[],songs:[],templates:[]},editing=null,pendingUpload=null;
+const toast=(m,t='')=>{const e=document.createElement('div');e.className='toast '+t;e.textContent=m;$('#toasts').append(e);setTimeout(()=>e.remove(),4500)};
+const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids.filter(k=>k!==null&&k!==undefined&&k!==false));return e};
+const inr=p=>'₹'+(p/100).toLocaleString('en-IN');
+const H=()=>({Authorization:'Bearer '+tok});
+async function req(path,{method='GET',json,raw,type}={}){
+  const o={method,headers:{...H()}};
+  if(json!==undefined){o.headers['Content-Type']='application/json';o.body=JSON.stringify(json)}
+  if(raw){o.headers['Content-Type']=type;o.body=raw}
+  const r=await fetch('/api/'+path,o);let j={};try{j=await r.json()}catch{}
+  if(!r.ok){const e=Error(j.error||'Request failed');e.status=r.status;throw e}return j}
+const post=(p,json)=>req(p,{method:'POST',json});
+
+$('#lf').onsubmit=async e=>{e.preventDefault();try{const j=await post('login',{email:e.target.e.value,password:e.target.p.value});tok=j.token;try{sessionStorage.setItem('admintoken',tok)}catch{}boot()}catch(err){$('#status').textContent=err.message}};
+$('#out').onclick=()=>{try{sessionStorage.removeItem('admintoken')}catch{}location.reload()};
+document.querySelectorAll('.tabs [data-t]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs [data-t]').forEach(x=>x.classList.toggle('on',x===b));for(const t of['gifts','songs','templates'])$('#t-'+t).hidden=t!==b.dataset.t});
+
+async function boot(){
+  try{S=await req('admin');$('#gate').hidden=true;$('#app').hidden=false;$('#status').textContent='';renderAll()}
+  catch(e){$('#app').hidden=true;$('#gate').hidden=e.status===503;$('#status').textContent=e.status===403?'This account is not the admin.':e.message}}
+async function reload(){S=await req('admin');renderAll()}
+const songName=id=>{const s=S.songs.find(x=>x.id===id);return s?s.title:''};
+
+function renderAll(){renderGifts();renderSongs();renderTemplates();renderTplChecks()}
+
+/* ---------- Gifts ---------- */
+function renderGifts(){
+  const paid=S.gifts.filter(g=>g.status==='paid');
+  $('#stats').replaceChildren(...[['Paid revenue',inr(paid.reduce((a,g)=>a+g.amount,0))],['Paid gifts',paid.length],['Pending',S.gifts.length-paid.length]].map(([k,v])=>el('div',{},k+' ',el('br'),el('span',{style:'font-size:24px'},String(v)))));
+  const q=$('#search').value.toLowerCase(),f=$('#filter').value,rows=$('#rows');rows.replaceChildren();
+  for(const g of S.gifts.filter(x=>(!f||x.status===f)&&x.name.toLowerCase().includes(q))){
+    const exp=g.expires_at?new Date(g.expires_at):null,dead=exp&&exp<new Date();
+    const gone=g.song_id&&g.song_id!=='none'&&!S.songs.some(x=>x.id===g.song_id);
+    const sel=el('select',{className:'mini',style:'margin:0;min-width:120px',disabled:g.status!=='paid'},el('option',{value:'default',selected:!g.song_id},'Template default'),el('option',{value:'',selected:g.song_id==='none'},'No music'),gone&&el('option',{value:'gone',selected:true,disabled:true},'Deleted song'),...S.songs.map(s=>el('option',{value:s.id,selected:s.id===g.song_id},s.title)));
+    sel.onchange=async()=>{try{await post('admin/gift',{id:g.id,action:'song',songId:sel.value});toast('Song changed','ok');await reload()}catch(e){toast(e.message,'error')}};
+    const acts=el('td',{});
+    if(g.status==='paid'){
+      acts.append(el('a',{className:'btn mini secondary',href:'/g/'+g.id,target:'_blank',rel:'noreferrer'},'Open'),' ');
+      const ex=el('button',{className:'mini',type:'button'},'+30 days');ex.onclick=async()=>{try{await post('admin/gift',{id:g.id,action:'extend',days:30});toast('Extended 30 days','ok');await reload()}catch(e){toast(e.message,'error')}};
+      const ed=el('button',{className:'mini danger',type:'button'},'Expire');ed.onclick=async()=>{if(!confirm('Expire this gift now? The link will stop working.'))return;try{await post('admin/gift',{id:g.id,action:'expire'});await reload()}catch(e){toast(e.message,'error')}};
+      acts.append(ex,' ',ed)}
+    rows.append(el('tr',{},el('td',{},g.name,el('br'),el('small',{className:'hint'},new Date(g.created_at).toLocaleString())),el('td',{},el('span',{className:'pill '+g.status},g.status)),el('td',{},inr(g.amount)),el('td',{},sel),el('td',{},exp?(dead?'Expired ':'')+exp.toLocaleDateString():'—'),acts))}}
+$('#search').oninput=renderGifts;$('#filter').onchange=renderGifts;
+
+/* ---------- Songs ---------- */
+function renderTplChecks(){const box=$('#sf-tpl'),keep=new Set(editing?editing.templates:['birthday']);const cur=[...box.querySelectorAll('input:checked')].map(i=>i.value);const want=box.children.length?new Set(cur):keep;
+  box.replaceChildren(...S.templates.map(t=>el('label',{className:'check',style:'margin:0'},el('input',{type:'checkbox',value:t.id,checked:want.has(t.id)}),el('span',{},t.id))))}
+function songPlayer(s){
+  const player=el('audio',{controls:true,preload:'none'}),status=el('small',{className:'hint',style:'grid-column:1/-1',role:'status'},s.url?'':'Audio link unavailable. Refresh or edit to replace the file.');
+  const refresh=el('button',{className:'mini secondary',type:'button',style:'justify-self:start'},'Refresh audio');
+  if(s.url)player.src=s.url;
+  else player.hidden=true;
+  let checkGeneration=0;
+  player.addEventListener('error',async()=>{
+    const generation=++checkGeneration;
+    status.textContent='Checking audio…';
+    if(/^https:/i.test(s.src)){status.textContent='Audio could not play. Use a direct audio file URL or upload an MP3/M4A.';return}
+    try{
+      const r=await fetch(player.src,{headers:{Range:'bytes=0-1'},cache:'no-store'});
+      const type=r.headers.get('Content-Type')||'';
+      if(generation!==checkGeneration){await r.body?.cancel();return}
+      if(!r.ok){let error='Audio request failed (HTTP '+r.status+').';try{const j=await r.json();if(j.error)error=j.error+' (HTTP '+r.status+').'}catch{}status.textContent=error+' Refresh audio to retry.';return}
+      await r.body?.cancel();
+      status.textContent=type.startsWith('audio/')?'Audio file reached the browser, but could not be decoded. Try replacing it with an MP3 (MPEG Layer III) or AAC M4A.':'Storage returned a non-audio response. Refresh audio or replace the file.';
+    }catch(e){if(generation===checkGeneration)status.textContent='Could not reach audio storage. Refresh audio and retry.'}
+  });
+  player.addEventListener('playing',()=>{status.textContent='';document.querySelectorAll('#songs audio').forEach(a=>{if(a!==player)a.pause()})});
+  refresh.onclick=async()=>{++checkGeneration;refresh.disabled=true;status.textContent='Refreshing audio…';try{
+    const j=await req('admin/song-preview?id='+encodeURIComponent(s.id));if(!j.url)throw Error('Audio link unavailable');
+    player.src=j.url;player.hidden=false;player.load();status.textContent='Audio refreshed. Press play.';
+  }catch(e){status.textContent=e.message}finally{refresh.disabled=false}};
+  return [player,status,refresh];
+}
+function renderSongs(){
+  const box=$('#songs');box.replaceChildren();
+  if(!S.songs.length)box.append(el('p',{},'No songs yet. Add your first one above.'));
+  for(const s of S.songs){
+    const edit=el('button',{className:'mini secondary',type:'button'},'Edit'),del=el('button',{className:'mini danger',type:'button'},'Delete');
+    edit.onclick=()=>startEdit(s);
+    del.onclick=async()=>{const used=S.gifts.filter(g=>g.song_id===s.id).length;if(!confirm(`Delete “${s.title}”?`+(used?`\n${used} gift(s) use it and will play no music.`:'')))return;try{await post('admin/songs',{action:'delete',id:s.id});toast('Deleted','ok');await reload()}catch(e){toast(e.message,'error')}};
+    box.append(el('div',{className:'song'+(s.active?'':' off')},
+      el('div',{},el('b',{},s.title),el('small',{className:'hint'},(s.artist||'Unknown artist')+(s.active?'':' · hidden from buyers')+' · used by '+S.gifts.filter(g=>g.song_id===s.id).length+' gifts'),el('div',{className:'tags'},...s.templates.map(t=>el('span',{className:'pill'},t)))),
+      el('div',{},edit,' ',del),
+      ...songPlayer(s)))}}
+function startEdit(s){pendingUpload=null;editing=s;const f=$('#sf').elements;f.title.value=s.title;f.artist.value=s.artist;f.url.value=/^https:/.test(s.src)?s.src:'';f.file.value='';f.active.checked=s.active;$('#sf-title').textContent='Edit song';$('#sf-save').textContent='Update song';$('#sf-cancel').hidden=false;
+  $('#sf-tpl').replaceChildren();renderTplChecks();scrollTo({top:0,behavior:'smooth'});toast('Pick a new file or link only if you want to replace the audio.')}
+function endEdit(){pendingUpload=null;editing=null;const f=$('#sf');f.reset();$('#sf-title').textContent='Add a song';$('#sf-save').textContent='Save song';$('#sf-cancel').hidden=true;$('#sf-tpl').replaceChildren();renderTplChecks()}
+$('#sf-cancel').onclick=endEdit;
+$('#sf').elements.file.addEventListener('change',()=>{pendingUpload=null});
+const TYPES={mp3:'audio/mpeg',m4a:'audio/mp4',ogg:'audio/ogg'};
+$('#sf').onsubmit=async e=>{e.preventDefault();const f=e.target.elements,b=$('#sf-save');b.disabled=true;
+  try{
+    let src=editing?editing.src:'';const file=f.file.files[0],url=f.url.value.trim();
+    const templates=[...$('#sf-tpl').querySelectorAll('input:checked')].map(i=>i.value);
+    if(!f.title.value.trim())throw Error('Enter a song title');
+    if(!templates.length)throw Error('Pick at least one template');
+    if(file){
+      if(file.size>15*1024*1024)throw Error('Maximum 15 MB');
+      const ext=file.name.split('.').pop().toLowerCase(),type=TYPES[ext]||file.type;
+      if(!Object.values(TYPES).includes(type)&&type!=='audio/x-m4a')throw Error('Use MP3, M4A or OGG');
+      if(pendingUpload?.file===file)src=pendingUpload.key;
+      else {toast('Uploading…');const uploaded=await req('admin/upload',{method:'POST',raw:file,type});
+        if(!uploaded.key)throw Error('Upload did not return a storage key');
+        src=uploaded.key;pendingUpload={file,key:src};}
+    }
+    else if(url)src=url;
+    if(!src)throw Error('Upload a file or paste a link');
+    const body={title:f.title.value,artist:f.artist.value,src,templates,active:f.active.checked};
+    await post('admin/songs',editing?{...body,action:'update',id:editing.id}:{...body,action:'create'});
+    toast('Saved','ok');endEdit();await reload()}
+  catch(err){if(err.status===404)pendingUpload=null;toast(err.message,'error')}finally{b.disabled=false}};
+
+/* ---------- Templates ---------- */
+function renderTemplates(){
+  const box=$('#tpls');box.replaceChildren();
+  for(const t of S.templates){
+    const opts=S.songs.filter(s=>s.templates.includes(t.id));
+    const en=el('input',{type:'checkbox',checked:t.enabled}),pr=el('input',{type:'number',min:1,max:10000,step:1,value:t.price/100}),ds=el('select',{},el('option',{value:''},'No default music'),...opts.map(s=>el('option',{value:s.id,selected:s.id===t.defaultSong},s.title)));
+    const save=el('button',{type:'button'},'Save');
+    save.onclick=async()=>{const rupees=Number(pr.value);if(!Number.isFinite(rupees)||rupees<1||rupees>10000)return toast('Price must be ₹1 to ₹10,000','error');
+      try{await post('admin/template',{id:t.id,enabled:en.checked,price:Math.round(rupees*100),defaultSong:ds.value||null});toast('Saved','ok');await reload()}catch(e){toast(e.message,'error')}};
+    box.append(el('div',{className:'panel'},el('h3',{},t.id[0].toUpperCase()+t.id.slice(1)),
+      el('label',{className:'check'},en,el('span',{},'Accepting new orders')),
+      el('div',{className:'grid2'},el('div',{},el('label',{},'Price (₹)',pr,el('span',{className:'hint'},'Default is '+inr(t.defaultPrice)))),el('div',{},el('label',{},'Pre-selected song',ds))),save))}}
+boot();
+</script></body></html>
