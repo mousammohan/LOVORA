@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><meta name="theme-color" content="#190f14">
+<title>Birthday gift — LoveNote</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/css/builder.css?v=midnight-rose-1"><link rel="stylesheet" href="/css/responsive.css?v=1">
+<link rel="stylesheet" href="/css/device-layout.css?v=2"><link rel="stylesheet" href="/css/birthday-call.css?v=1"></head>
+<body class="wz">
+<div id="wrap">
+<header class="top"><button type="button" id="back" aria-label="Back">‹</button><div class="crumb"><span>🎂</span> Birthday</div><a class="home" href="/" aria-label="LoveNote home">♡</a></header>
+
+<form id="gift" novalidate autocomplete="off">
+  <section class="step" data-step="1">
+    <div class="num"><b>01</b> /07</div><h1>Who's the star?</h1><p class="sub">Tell us who we're surprising.</p>
+    <label>Their name<input name="name" required maxlength="80" placeholder="e.g. Ananya"></label>
+    <label>Your name <span class="hint">shown at the end of the letter</span><input name="sender" required maxlength="80" placeholder="e.g. Rohan"></label>
+    <div class="two"><label>Their birthday <span class="hint">optional</span><input name="date" type="date"></label><label>Turning <span class="hint">optional</span><input name="age" maxlength="10" inputmode="numeric" placeholder="e.g. 25"></label></div>
+    <label class="check"><input type="checkbox" name="lock"><span>Keep it locked until 12:00 am on their birthday <small>They see a countdown if they open it early.</small></span></label>
+  </section>
+
+  <section class="step" data-step="2" hidden>
+    <div class="num"><b>02</b> /07</div><h1>Pick their cake</h1><p class="sub"><span class="who">They</span> will light it, wish on it, and cut it.</p>
+    <div class="cakes" role="radiogroup" aria-label="Cake flavour">
+      <label class="cake"><input type="radio" name="cake" value="chocolate"><i class="ck choc"></i><span><b>Midnight Chocolate</b><small>Rich, dark &amp; dreamy</small></span></label>
+      <label class="cake"><input type="radio" name="cake" value="strawberry" checked><i class="ck straw"></i><span><b>Strawberry Blush</b><small>Soft, sweet &amp; rosy</small></span></label>
+      <label class="cake"><input type="radio" name="cake" value="vanilla"><i class="ck van"></i><span><b>Vanilla Gold</b><small>Classic, warm &amp; glowing</small></span></label>
+    </div>
+    <div id="songbox" hidden><h2>Add a song <span class="hint">optional</span></h2><p class="sub">Plays softly while they open the gift.</p><div class="songs" id="songs" role="radiogroup" aria-label="Background song"></div></div>
+  </section>
+
+  <section class="step" data-step="3" hidden>
+    <div class="num"><b>03</b> /07</div><h1>Fill the balloons</h1><p class="sub">Each balloon hides one reason they're loved. <span class="who">They</span> will pop them one by one.</p>
+    <div id="reasons"></div>
+    <p class="spark">Need a spark? Tap to use</p><div class="chips" id="rchips"></div>
+  </section>
+
+  <section class="step" data-step="4" hidden>
+    <div class="num"><b>04</b> /07</div><h1>Hang up some memories</h1><p class="sub">Up to 5 photos, strung on fairy lights. A caption like “Goa, 2023” makes hearts melt.</p>
+    <div id="photos" class="photos"></div>
+    <input id="file" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+    <button type="button" id="skip" class="link">Skip photos for now</button>
+  </section>
+
+  <section class="step" data-step="5" hidden>
+    <div class="num"><b>05</b> /07</div><h1>Let them hear your voice.</h1><p class="sub">An incoming birthday call from you, just before the letter. Optional, up to 60 seconds.</p>
+    <div class="bc-record-card"><div class="bc-record-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"/></svg></div><strong>Your birthday call</strong><div id="bc-record-time" class="bc-record-time">0:00 / 1:00</div><p id="bc-record-status" role="status">Record a wish or upload a short voice message.</p><button type="button" id="bc-record" class="go">Record voice</button><button type="button" id="bc-upload" class="bc-upload">Upload audio</button><input id="bc-file" type="file" accept="audio/mp4,audio/x-m4a,audio/webm,audio/ogg,.m4a,.webm,.ogg" hidden><audio id="bc-sample" controls preload="metadata" hidden></audio><button type="button" id="bc-remove" class="link" hidden>Remove recording</button></div>
+    <p class="sub">No real phone call is placed. Your recording plays inside the gift when they answer.</p>
+  </section>
+  <section class="step" data-step="6" hidden>
+    <div class="num"><b>06</b> /07</div><h1>Write the letter</h1><p class="sub">The part <span class="who">they</span> will read twice, and remember forever.</p>
+    <label class="plain">Your letter <span class="hint" id="count">0 / 1500</span><textarea name="letter" maxlength="1500" placeholder="Write it in your own words…"></textarea></label>
+    <p class="spark">Need a spark? Tap to add</p><div class="chips" id="lchips"></div>
+  </section>
+
+  <section class="step" data-step="7" hidden>
+    <div class="num"><b>07</b> /07</div><h1>Lock your gift</h1><p class="sub">Only <span class="who">they</span> can open it, with this PIN.</p>
+    <label class="check"><input type="checkbox" id="pinon" checked><span>Protect with a PIN <small>Turn off if anyone with the link may open it.</small></span></label>
+    <div id="pinbox">
+      <div class="seg" role="radiogroup" aria-label="PIN length"><button type="button" class="on" data-len="4">4 digits</button><button type="button" data-len="6">6 digits</button></div>
+      <div class="digits" id="digits"></div><input id="pin" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="PIN" class="sr">
+      <button type="button" class="link" id="eye">Hide</button>
+      <label>Hint for <span class="who">them</span> <span class="hint">optional</span><input name="hint" id="hint" maxlength="80" placeholder="e.g. the day we first met"></label>
+      <p class="note">🔒 They will type this PIN to open the gift. We never store it, so write it down after payment and share it with them.</p>
+    </div>
+  </section>
+</form>
+
+<div class="bar"><button type="button" id="next" class="go">Continue <span>→</span></button></div>
+</div>
+
+<!-- crafting + preview + pay + done -->
+<div id="craft" class="over craft" hidden><div class="cardc"><div class="big">🎂</div><h2 id="crafttitle"></h2><ul id="craftlist"></ul><div class="pbar"><i id="pfill"></i></div></div></div>
+
+<div id="prev" class="over prev" hidden>
+  <div class="ptop"><button type="button" id="pback">← Edit</button><span class="pill">Preview</span><button type="button" id="send" aria-label="Continue to checkout">Checkout →</button></div>
+  <iframe id="frame" title="Gift preview" allow="autoplay"></iframe>
+</div>
+
+<div id="sheet" class="over sheet" hidden role="dialog" aria-modal="true" aria-label="Checkout">
+  <div class="panel">
+    <div class="sh"><div><small>YOUR GIFT</small><h3 id="shtitle"></h3></div><button type="button" id="shx" aria-label="Close">✕</button></div>
+    <ul class="checks" id="shlist"></ul>
+    <div class="total"><span>To pay</span><b id="shprice">₹99</b></div>
+    <button type="button" class="go" id="pay">Pay & send</button>
+    <p class="trust">Secure payment · Instant link · Live 90 days</p>
+  </div>
+</div>
+
+<main id="done" class="over done" hidden>
+  <div class="card"><div class="big">🎉</div><h1>Your gift is ready</h1><p>Send this link to <b id="who"></b>. It stays live for 90 days.</p>
+  <div class="linkbox"><input id="link" readonly aria-label="Gift link"><button type="button" id="copy">Copy</button></div>
+  <p id="pinshow" class="pinshow" hidden>Their PIN: <b id="pinval"></b><small> Write it down. We don't keep it.</small></p>
+  <div class="acts"><a class="go" id="open" href="#">Open gift</a><a class="ghost" id="wa" target="_blank" rel="noreferrer" href="#">Share on WhatsApp</a></div>
+  <p class="foot">Lost it? Use <a href="/find">Find my link</a>.</p></div>
+</main>
+
+<div id="toasts" role="status" aria-live="polite"></div>
+<script src="/js/common.js?v=cream-rose-46-single-close"></script><script src="/js/birthday.js?v=call-48"></script>
+</body></html>

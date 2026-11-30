@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><meta name="theme-color" content="#fff1f4">
+<title>My gifts — LoveNote</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap">
+<link rel="stylesheet" href="/css/main.css?v=cream-rose-47-balanced-header"><link rel="stylesheet" href="/css/responsive.css?v=1">
+<link rel="stylesheet" href="/css/device-layout.css?v=1"></head><body class="site-page">
+<div id="site-header"></div>
+<main class="container narrow"><div class="page-head"><h1 style="font-size:clamp(36px,6vw,56px)">My gifts</h1><p>Log in to see your gifts, resume payments and share links.</p></div>
+<section class="card" id="login-card" style="margin-top:20px"><h2>Welcome</h2>
+  <form id="auth" method="post" action="/api/login"><div class="row"><label>Email<input type="email" name="email" autocomplete="email" required></label><label>Password<input type="password" name="password" autocomplete="current-password" minlength="8" required></label></div>
+  <div class="actions"><button type="submit" name="action" value="login">Log in</button><button type="submit" name="action" value="register" class="secondary">Register</button></div></form>
+  <p id="auth-status" role="status" aria-live="polite"></p></section>
+<section class="card" id="gifts-card" hidden style="margin-top:20px"><div class="actions" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Your gifts</h2><span class="actions"><a class="btn" href="/create">New gift</a><button type="button" id="logout" class="secondary">Log out</button></span></div><div id="orders"></div></section>
+</main>
+<div id="site-footer"></div>
+<script src="/js/common.js?v=cream-rose-46-single-close"></script><script src="/js/account.js"></script>
+</body></html>

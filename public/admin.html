@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#190f14">
+<title>LoveNote | Admin workspace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:wght@600;700&display=swap">
+<link rel="stylesheet" href="/css/admin.css?v=midnight-rose-1">
+<link rel="stylesheet" href="/css/device-layout.css?v=2"></head><body class="admin-page">
+<main id="gate" class="login-shell">
+  <aside class="login-brand-panel"><span class="brand">lovenote<span>♡</span></span><div class="login-brand-content"><span class="eyebrow">ADMIN WORKSPACE</span><h1>Every little moment matters.</h1><p>A dedicated space to manage your digital gifts, music and customer experiences.</p><div class="login-art" aria-hidden="true"><svg viewBox="0 0 300 180" fill="none"><rect x="65" y="38" width="170" height="115" rx="12" stroke="#e2a5b8" stroke-width="1.2" transform="rotate(-7 150 95)"/><rect x="75" y="32" width="150" height="120" rx="8" fill="#392631" stroke="#e2a5b8"/><path d="M75 45l75 65 75-65M75 143l49-52m101 52-49-52" stroke="#e2a5b8" stroke-width="1.3"/><circle cx="150" cy="106" r="18" fill="#ae4669"/><path d="M150 114c-18-12-8-22 0-11 8-11 18-1 0 11Z" stroke="#fbe6ed" stroke-width="1.4"/><path d="M53 25v14m-7-7h14M246 132v18m-9-9h18" stroke="#e2a5b8" stroke-linecap="round"/></svg></div></div><small>LOVENOTE · ADMINISTRATOR ACCESS</small></aside>
+  <div class="login-main"><a href="/" class="back-link">← Back to website</a><div class="login-card">
+    <div class="login-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg></div><p class="eyebrow">AUTHORIZED PERSONNEL</p><h2>Welcome back</h2><p class="login-subtitle">Sign in to your LoveNote admin workspace.</p>
+    <p id="status" class="login-status" role="status" aria-live="polite">Checking your session…</p>
+    <form id="lf" hidden><label for="admin-email">Email address</label><input id="admin-email" name="e" type="email" placeholder="Enter your email" autocomplete="username" required>
+    <label for="admin-password">Password</label><div class="password-wrap"><input id="admin-password" name="p" type="password" placeholder="Enter your password" autocomplete="current-password" required><button id="password-toggle" class="password-toggle" type="button" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.5"/></svg><span class="toggle-label">Show</span></button></div>
+    <button id="login-submit" class="login-submit" type="submit">Sign in</button></form>
+    <p class="login-note"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg> Access is restricted to the authorized administrator.</p>
+  </div><p class="login-footer">© 2026 LoveNote</p></div>
+</main>
+<div id="app" class="workspace" hidden>
+  <aside class="sidebar" id="admin-sidebar"><div class="sidebar-brand"><span class="brand">lovenote<span>♡</span></span><span>ADMIN WORKSPACE</span><button id="drawer-close" class="icon-button" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <nav class="tabs" aria-label="Admin navigation"><p class="nav-caption">WORKSPACE</p>
+      <button type="button" data-t="dashboard" class="on" aria-pressed="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Dashboard</span></button><button type="button" data-t="gifts" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v8H4v-8M2 7h20v5H2zM12 7v13M12 7c-5 0-6-4-3-4 2 0 3 4 3 4Zm0 0c5 0 6-4 3-4-2 0-3 4-3 4Z"/></svg><span>Gifts</span></button>
+      <button type="button" data-t="songs" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13M9 9l12-2"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="18" cy="16" rx="3" ry="2"/></svg><span>Music library</span></button>
+      <button type="button" data-t="templates" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Templates</span></button>
+    </nav><div class="sidebar-bottom"><a href="/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5h6v6m0-6L9 15m9-1v5H5V6h5"/></svg><span>View website</span></a><button type="button" id="out"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17l5-5-5-5m5 5H3m10-9h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg><span>Sign out</span></button><div class="admin-identity"><span class="avatar">A</span><div><strong>Administrator</strong><small>Authorized workspace</small></div></div></div>
+  </aside>
+  <button id="drawer-overlay" type="button" tabindex="-1" aria-label="Close navigation" hidden></button><div class="workspace-main" id="workspace-main"><div class="mobile-header"><button id="drawer-open" type="button" class="icon-button" aria-label="Open menu" aria-controls="admin-sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><span class="brand">lovenote<span>♡</span></span><span class="avatar" aria-label="Administrator">A</span></div><header class="topbar"><div><p class="eyebrow">LOVENOTE / MANAGEMENT</p><h1 id="page-title">Dashboard</h1><p id="page-description">LoveNote · Business overview</p></div><div class="topbar-actions"><span id="last-sync" aria-live="polite"></span><button id="refresh" class="secondary" type="button"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6m2-11v5h-5"/></svg><span>Refresh</span></button></div></header>
+  <main class="workspace-content">
+  <section id="t-dashboard"><div class="overview-head"><p>Latest 500 gift records · gross paid value, not an accounting statement</p></div><div class="stats" id="stats"></div><div class="panel activity-panel"><div class="section-head"><div><h2>Daily gift orders</h2><p>Last 30 days · grouped by order creation date (IST)</p></div></div><div class="chart-legend"><span><i class="legend-paid"></i> Currently paid</span><span><i class="legend-pending"></i> Unconfirmed</span></div><div id="chart-selection" class="chart-selection" aria-live="polite"></div><div id="activity-chart" class="activity-chart" role="img" aria-label="Daily gift orders"></div><label class="chart-slider-label" for="chart-day">Explore day</label><input type="range" id="chart-day" min="0" max="29" value="29" step="1" aria-label="Explore daily gift orders"><div class="chart-dates" id="chart-dates"></div><details class="chart-detail"><summary>View daily figures</summary><div id="chart-data"></div></details></div><div class="panel recent-panel"><div class="section-head"><div><h2>Recent activity</h2><p>Latest gift orders</p></div><button type="button" class="text-action" data-go="gifts">View all <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div><div id="recent-orders"></div></div><div class="panel quick-panel"><div class="section-head"><h2>Quick actions</h2></div><div class="quick-grid"><button type="button" class="quick-action" data-go="gifts" data-filter=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18v5H3zM5 13v8h14v-8M12 8v13M12 8c-8 0-6-7 0 0 6-7 8 0 0 0"/></svg><span>All gifts</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button><button type="button" class="quick-action" data-go="gifts" data-filter="all-pending"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6l4 2"/></svg><span>Check payments</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button><button type="button" class="quick-action" data-go="songs" data-filter=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13M9 9l12-2"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="18" cy="16" rx="3" ry="2"/></svg><span>Music library</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button><button type="button" class="quick-action" data-go="templates" data-filter=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M10 2h4l.5 3 2 .9 2.5-1.5 2.8 2.8-1.5 2.5.9 2L24 12v2l-3 .5-.9 2 1.5 2.5-2.8 2.8-2.5-1.5-2 .9-.5 3h-4l-.5-3-2-.9-2.5 1.5-2.8-2.8 1.5-2.5-.9-2L0 14v-2l3-.5.9-2-1.5-2.5 2.8-2.8 2.5 1.5 2-.9Z" transform="translate(2 0) scale(.83)"/></svg><span>Templates</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div></div></section><section id="t-gifts" hidden>
+    <div class="panel gift-panel"><div class="section-head"><div><h2>All gifts</h2><p id="gift-count"></p></div></div>
+    <div class="bar filters"><div class="search-wrap"><label for="search">Search gifts</label><input id="search" type="search" placeholder="Search by recipient name"></div><div><label for="filter">Payment status</label><select id="filter"><option value="">All statuses</option><option value="all-paid">All paid gifts</option><option value="paid">Paid · not expired</option><option value="all-pending">All unconfirmed orders</option><option value="pending">Awaiting confirmation</option><option value="failed">Failed attempt verified</option><option value="captured">Captured · needs verification</option><option value="expired">Expired gift link</option></select></div></div>
+    <div class="scroll" tabindex="0" role="region" aria-label="Gift records"><table><thead><tr><th>Recipient</th><th>Payment / link status</th><th>Amount</th><th>Song</th><th>Expires</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table></div><p id="gift-empty" class="empty-state" hidden></p><p class="payment-note note">Use Check payment to inspect an unconfirmed order with Razorpay. A failed attempt is not a final cancellation; buyers can retry. Checks reflect Razorpay at the time of inspection, reset on refresh, and do not change gift records.</p>
+    </div></section>
+  <section id="t-songs" hidden style="margin:0">
+    <div class="panel"><div class="section-head"><div><h2 id="sf-title">Add a song</h2><p>Upload a track or use a direct audio link.</p></div></div>
+      <form id="sf">
+        <div class="grid2"><div><label>Title<input name="title" maxlength="120" required></label></div><div><label>Artist <span class="hint">(optional)</span><input name="artist" maxlength="120"></label></div></div>
+        <label>Audio file <span class="hint">MP3, M4A or OGG, up to 15 MB</span><input name="file" type="file" accept="audio/mpeg,audio/mp4,audio/x-m4a,audio/ogg,.mp3,.m4a,.ogg"></label>
+        <label>…or paste an https:// link <span class="hint">(direct audio file URL)</span><input name="url" type="url" maxlength="500" placeholder="https://"></label>
+        <label>Available on templates</label><div id="sf-tpl" class="bar" style="margin:6px 0 16px"></div>
+        <label class="check"><input type="checkbox" name="active" checked><span>Show in the buyer's song picker</span></label>
+        <div class="actions"><button id="sf-save">Save song</button><button type="button" id="sf-cancel" class="secondary" hidden>Cancel edit</button></div>
+        <p class="note" style="margin-top:12px">Only upload music you have the right to use commercially. Copyrighted film songs can get your site taken down; use licensed or royalty-free tracks.</p>
+      </form></div>
+    <div class="section-head library-head"><div><h2>Music library</h2><p id="song-count">Manage your uploaded tracks.</p></div></div><div id="songs" class="song-list"></div>
+  </section>
+
+  <section id="t-templates" hidden><div id="tpls" class="template-grid"></div><p class="note">Turning a template off blocks new purchases only. Existing gifts keep working. A new price applies to new orders only.</p></section>
+  </main></div>
+</div>
+<div id="toasts" role="status" aria-live="polite"></div>
+<script>
+const $=s=>document.querySelector(s);
+let tok='';try{tok=sessionStorage.getItem('admintoken')||''}catch{}
+let S={gifts:[],songs:[],templates:[]},editing=null,pendingUpload=null;
+const toast=(m,t='')=>{const e=document.createElement('div');e.className='toast '+t;e.textContent=m;$('#toasts').append(e);setTimeout(()=>e.remove(),4500)};
+const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids.filter(k=>k!==null&&k!==undefined&&k!==false));return e};
+const inr=p=>'₹'+(p/100).toLocaleString('en-IN');
+const H=()=>({Authorization:'Bearer '+tok});
+async function req(path,{method='GET',json,raw,type}={}){
+  const o={method,cache:'no-store',headers:{...H()}};
+  if(json!==undefined){o.headers['Content-Type']='application/json';o.body=JSON.stringify(json)}
+  if(raw){o.headers['Content-Type']=type;o.body=raw}
+  const r=await fetch('/api/'+path,o);let j={};try{j=await r.json()}catch{}
+  if(!r.ok){const e=Error(j.error||'Request failed');e.status=r.status;throw e}return j}
+const post=(p,json)=>req(p,{method:'POST',json});
+
+const sections={dashboard:['Dashboard','LoveNote · Business overview'],gifts:['Gift management','Manage purchases, gift links and expiry dates.'],songs:['Music library','Manage soundtracks and audio previews.'],templates:['Template settings','Manage availability, prices and default music.']};
+function setLoginStatus(message,kind=''){const s=$('#status');s.textContent=message;s.dataset.kind=kind;s.hidden=!message;}
+function clearSession(){tok='';try{sessionStorage.removeItem('admintoken')}catch{}}
+function selectSection(t){
+  if(!sections[t])return;
+  document.querySelectorAll('.tabs [data-t]').forEach(b=>{const on=b.dataset.t===t;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
+  for(const k of Object.keys(sections))$('#t-'+k).hidden=k!==t;
+  $('#page-title').textContent=sections[t][0];$('#page-description').textContent=sections[t][1];
+  if(t!=='songs')document.querySelectorAll('#songs audio').forEach(a=>a.pause());
+  closeDrawer();
+  window.scrollTo({top:0,behavior:'instant'});
+}
+const mobile=matchMedia('(max-width:760px)');
+let drawerOpen=false;
+function setDrawer(open,restore=true){
+  drawerOpen=Boolean(open&&mobile.matches&&!$('#app').hidden);
+  const side=$('#admin-sidebar'),main=$('#workspace-main');
+  $('#app').classList.toggle('drawer-open',drawerOpen);
+  $('#drawer-overlay').hidden=!drawerOpen;
+  $('#drawer-open').setAttribute('aria-expanded',String(drawerOpen));
+  side.inert=mobile.matches&&!drawerOpen;main.inert=drawerOpen;
+  if(drawerOpen){side.setAttribute('role','dialog');side.setAttribute('aria-modal','true');side.setAttribute('aria-label','Admin navigation');$('#drawer-close').focus();}
+  else{side.removeAttribute('role');side.removeAttribute('aria-modal');side.removeAttribute('aria-label');if(restore&&mobile.matches&&!$('#app').hidden)$('#drawer-open').focus();}
+}
+function closeDrawer(){if(drawerOpen)setDrawer(false);}
+$('#drawer-open').onclick=()=>setDrawer(true);
+$('#drawer-close').onclick=closeDrawer;$('#drawer-overlay').onclick=closeDrawer;
+mobile.addEventListener('change',()=>setDrawer(false,false));
+document.addEventListener('keydown',e=>{
+  if(!drawerOpen)return;
+  if(e.key==='Escape'){e.preventDefault();closeDrawer();}
+  if(e.key==='Tab'){
+    const nodes=[...$('#admin-sidebar').querySelectorAll('button:not([disabled]),a[href]')].filter(x=>x.getClientRects().length);
+    if(!nodes.length)return;const first=nodes[0],last=nodes[nodes.length-1];
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+  }
+});
+setDrawer(false,false);
+$('#password-toggle').onclick=()=>{const p=$('#lf').elements.p,show=p.type==='password';p.type=show?'text':'password';$('#password-toggle').setAttribute('aria-pressed',String(show));$('#password-toggle').setAttribute('aria-label',show?'Hide password':'Show password');$('#password-toggle').querySelector('.toggle-label').textContent=show?'Hide':'Show';};
+$('#lf').onsubmit=async e=>{
+  e.preventDefault();const b=$('#login-submit');if(b.disabled)return;
+  b.disabled=true;b.textContent='Signing in…';setLoginStatus('');
+  try{const j=await post('login',{email:e.target.e.value,password:e.target.p.value});if(!j.token)throw Error('Login did not return a session.');tok=j.token;try{sessionStorage.setItem('admintoken',tok)}catch{}await boot();}
+  catch(err){setLoginStatus(err.message,'error');}
+  finally{b.disabled=false;b.textContent='Sign in';}
+};
+$('#out').onclick=()=>{clearSession();location.reload()};
+document.querySelectorAll('.tabs [data-t]').forEach(b=>b.onclick=()=>{if(b.dataset.t==='gifts'){$('#filter').value='';$('#search').value='';renderGifts();}selectSection(b.dataset.t);});
+function goToSection(t,filter='',name=''){if(t==='gifts'){$('#filter').value=filter;$('#search').value=name;renderGifts();}selectSection(t);}
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>goToSection(b.dataset.go,b.dataset.filter||''));
+function stamp(){const now=new Date();$('#last-sync').textContent='Updated '+now.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});}
+function showGate(message='',kind=''){ setDrawer(false,false);$('#app').hidden=true;$('#gate').hidden=false;$('#lf').hidden=false;setLoginStatus(message,kind);}
+async function boot(){
+  if(!tok){showGate();return;}
+  setLoginStatus('Checking your session…');$('#lf').hidden=true;
+  try{S=await req('admin');$('#gate').hidden=true;$('#app').hidden=false;setDrawer(false,false);setLoginStatus('');$('#lf').elements.p.value='';renderAll();stamp();}
+  catch(e){if(e.status===401||e.status===403)clearSession();showGate(e.status===403?'This account is not authorized to access admin.':e.message,'error');}
+}
+async function reload(){
+  try{S=await req('admin');paymentChecks.clear();renderAll();stamp();}
+  catch(e){if(e.status===401||e.status===403){clearSession();showGate('Your admin session has ended. Sign in again.','error');}throw e;}
+}
+$('#refresh').onclick=async()=>{const b=$('#refresh');if(b.disabled)return;b.disabled=true;b.setAttribute('aria-busy','true');try{await reload();toast('Dashboard refreshed','ok')}catch(e){toast(e.message,'error')}finally{b.disabled=false;b.removeAttribute('aria-busy')}};
+const songName=id=>{const s=S.songs.find(x=>x.id===id);return s?s.title:''};
+
+function renderAll(){renderDashboard();renderGifts();renderSongs();renderTemplates();renderTplChecks()}
+
+/* ---------- Gifts ---------- */
+const paymentChecks=new Map();
+let chartDays=[];
+function selectChartDay(index){const n=Math.max(0,Math.min(29,Number(index)||0)),d=chartDays[n];if(!d)return;$('#chart-day').value=String(n);$('#chart-day').setAttribute('aria-valuetext',d.label+': '+d.paid+' paid, '+d.pending+' unconfirmed');$('#chart-selection').textContent=d.label+' · '+d.paid+' paid · '+d.pending+' unconfirmed';$('#activity-chart').querySelectorAll('.chart-column').forEach((col,i)=>col.classList.toggle('selected',i===n));}
+$('#chart-day').addEventListener('input',e=>selectChartDay(e.target.value));
+function chartPick(e){const col=e.target.closest('.chart-column');if(col)selectChartDay(col.dataset.day);}
+$('#activity-chart').addEventListener('click',chartPick);
+$('#activity-chart').addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.pointerType==='pen')chartPick(e)});
+const dayKey=d=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
+function giftState(g,now=Date.now()){
+  if(g.status==='paid')return g.expires_at&&Date.parse(g.expires_at)<=now?'expired':'paid';
+  if(g.status!=='pending')return 'unknown';
+  const checked=paymentChecks.get(g.id);
+  if(checked==='captured'||checked==='failed')return checked;
+  return 'pending';
+}
+const statusLabels={paid:'Paid',expired:'Link expired',pending:'Unconfirmed',failed:'Failed attempt',captured:'Captured · check required',unknown:'Unknown'};
+const metricPaths={revenue:'<path d="M5 4h14M5 9h14M7 4c9 0 9 10 0 10l9 7"/>',total:'<path d="M3 8h18v5H3zM5 13v8h14v-8M12 8v13M12 8c-8 0-6-7 0 0 6-7 8 0 0 0"/>',paid:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',pending:'<circle cx="12" cy="12" r="9"/><path d="M12 7v6l4 2"/>',expired:'<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m-11 3 6 5m0-5-6 5"/>'};
+function renderDashboard(){
+  const now=Date.now(),paid=S.gifts.filter(g=>g.status==='paid'),pending=S.gifts.filter(g=>g.status==='pending'),expired=paid.filter(g=>giftState(g,now)==='expired');
+  const metrics=[['Paid revenue',inr(paid.reduce((a,g)=>a+Number(g.amount||0),0)),'Gross paid value','revenue'],['Total gifts',S.gifts.length,'Orders created','total'],['Paid gifts',paid.length,'Includes expired links','paid'],['Unconfirmed',pending.length,'Not counted as revenue','pending'],['Expired links',expired.length,'Subset of paid gifts','expired']];
+  $('#stats').replaceChildren(...metrics.map(([k,v,d,c])=>{const i=el('span',{className:'metric-icon'});i.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+metricPaths[c]+'</svg>';const filters={revenue:'all-paid',total:'',paid:'all-paid',pending:'all-pending',expired:'expired'};const card=el('button',{type:'button',className:'metric '+c},i,el('strong',{className:'metric-value'},String(v)),el('span',{className:'metric-label'},k),el('small',{className:'metric-detail'},d));card.onclick=()=>goToSection('gifts',filters[c]);return card;}));
+  const days=Array.from({length:30},(_,i)=>{const date=new Date(now-(29-i)*86400000);return {key:dayKey(date),label:date.toLocaleDateString('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short'}),paid:0,pending:0};});
+  const byDate=new Map(days.map(d=>[d.key,d]));
+  for(const g of S.gifts){const date=new Date(g.created_at);if(!Number.isFinite(+date))continue;const d=byDate.get(dayKey(date));if(d&&(g.status==='paid'||g.status==='pending'))d[g.status]++;}
+  const max=Math.max(1,...days.map(d=>d.paid+d.pending));const chart=$('#activity-chart');chart.setAttribute('aria-label','Last 30 days: '+days.reduce((n,d)=>n+d.paid,0)+' currently paid orders and '+days.reduce((n,d)=>n+d.pending,0)+' unconfirmed orders created.');
+  chart.replaceChildren(...days.map((d,i)=>{const col=el('div',{className:'chart-column',title:d.label+': '+d.paid+' paid, '+d.pending+' unconfirmed'});col.dataset.day=String(i);const p=el('span',{className:'chart-paid'}),u=el('span',{className:'chart-pending'});p.style.height=(d.paid/max*100)+'%';u.style.height=(d.pending/max*100)+'%';col.append(p,u);return col;}));
+  chartDays=days;selectChartDay(29);
+  $('#chart-dates').replaceChildren(el('span',{},days[0].label),el('span',{},'Max '+max+' orders/day'),el('span',{},days[29].label));
+  $('#chart-data').replaceChildren(...days.map(d=>el('div',{className:'day-row'},el('span',{},d.label),el('span',{},d.paid+' paid · '+d.pending+' unconfirmed'))));
+  renderRecent();
+}
+function renderRecent(){const list=$('#recent-orders');const gifts=[...S.gifts].sort((a,b)=>Date.parse(b.created_at)-Date.parse(a.created_at)).slice(0,4);list.replaceChildren();if(!gifts.length){list.append(el('p',{className:'empty-state'},'No gift activity yet.'));return;}for(const g of gifts){const row=el('button',{type:'button',className:'recent-row'},el('span',{className:'recent-icon',textContent:'♡'}),el('span',{className:'recent-info'},el('strong',{},g.name||'Gift'),el('small',{},new Date(g.created_at).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))),el('span',{className:'recent-amount'},el('strong',{},inr(g.amount)),el('small',{className:'pill '+giftState(g)},statusLabels[giftState(g)])));row.onclick=()=>goToSection('gifts','',g.name||'');list.append(row);}}
+
+function renderGifts(){
+  const q=$('#search').value.trim().toLowerCase(),f=$('#filter').value,rows=$('#rows');rows.replaceChildren();
+  const filtered=S.gifts.filter(x=>(!f||(f==='all-paid'?x.status==='paid':f==='all-pending'?x.status==='pending':giftState(x)===f))&&String(x.name||'').toLowerCase().includes(q));
+  $('#gift-count').textContent=filtered.length+' of '+S.gifts.length+' gifts';
+  $('#gift-empty').hidden=filtered.length>0;$('#gift-empty').textContent=S.gifts.length?'No gifts match your search.':'No gifts yet. New purchases will appear here.';
+  for(const g of filtered){
+    const exp=g.expires_at?new Date(g.expires_at):null,dead=exp&&exp<new Date();
+    const gone=g.song_id&&g.song_id!=='none'&&!S.songs.some(x=>x.id===g.song_id);
+    const sel=el('select',{className:'mini',style:'margin:0;min-width:120px',disabled:g.status!=='paid'},el('option',{value:'default',selected:!g.song_id},'Template default'),el('option',{value:'',selected:g.song_id==='none'},'No music'),gone&&el('option',{value:'gone',selected:true,disabled:true},'Deleted song'),...S.songs.map(s=>el('option',{value:s.id,selected:s.id===g.song_id},s.title)));
+    sel.setAttribute('aria-label','Music for '+(g.name||'gift'));
+    sel.onchange=async()=>{try{await post('admin/gift',{id:g.id,action:'song',songId:sel.value});toast('Song changed','ok');await reload()}catch(e){toast(e.message,'error')}};
+    const acts=el('td',{className:'gift-actions'});
+    if(g.status==='pending'){const check=el('button',{type:'button',className:'mini secondary'},'Check payment');check.onclick=async()=>{check.disabled=true;check.textContent='Checking…';try{const j=await req('admin/payment-status?id='+encodeURIComponent(g.id));if(j.state==='paid'){await reload();toast('Payment already confirmed','ok');return;}paymentChecks.set(g.id,j.state);renderRecent();toast(j.state==='failed'?'Razorpay reports a failed payment attempt.':j.state==='captured'?'Captured payment found. Verify through your payment recovery workflow.':'No captured payment confirmed.','ok');renderGifts();}catch(e){toast(e.message,'error')}finally{check.disabled=false;check.textContent='Check payment'}};acts.append(check);}
+    if(g.status==='paid'){
+      acts.append(el('a',{className:'btn mini secondary',href:'/g/'+g.id,target:'_blank',rel:'noreferrer'},'Open'),' ');
+      const ex=el('button',{className:'mini',type:'button'},'+30 days');ex.onclick=async()=>{try{await post('admin/gift',{id:g.id,action:'extend',days:30});toast('Extended 30 days','ok');await reload()}catch(e){toast(e.message,'error')}};
+      const ed=el('button',{className:'mini danger',type:'button'},'Expire');ed.onclick=async()=>{if(!confirm('Expire this gift now? The link will stop working.'))return;try{await post('admin/gift',{id:g.id,action:'expire'});await reload()}catch(e){toast(e.message,'error')}};
+      acts.append(ex,' ',ed)}
+    rows.append(el('tr',{},el('td',{},el('strong',{className:'gift-name'},g.name),el('br'),el('small',{className:'hint'},new Date(g.created_at).toLocaleString())),el('td',{},el('span',{className:'pill '+giftState(g)},statusLabels[giftState(g)])),el('td',{className:'money'},inr(g.amount)),el('td',{},sel),el('td',{},exp?(dead?'Expired ':'')+exp.toLocaleDateString():'—'),acts))}}
+let giftSearchTimer=0;$('#search').oninput=()=>{clearTimeout(giftSearchTimer);giftSearchTimer=setTimeout(()=>{giftSearchTimer=0;renderGifts()},120)};$('#filter').onchange=()=>{clearTimeout(giftSearchTimer);giftSearchTimer=0;renderGifts()};
+
+/* ---------- Songs ---------- */
+function renderTplChecks(){const box=$('#sf-tpl'),keep=new Set(editing?editing.templates:['birthday']);const cur=[...box.querySelectorAll('input:checked')].map(i=>i.value);const want=box.children.length?new Set(cur):keep;
+  box.replaceChildren(...S.templates.map(t=>el('label',{className:'check',style:'margin:0'},el('input',{type:'checkbox',value:t.id,checked:want.has(t.id)}),el('span',{},t.id))))}
+function songPlayer(s){
+  const player=el('audio',{controls:true,preload:'none'}),status=el('small',{className:'hint',style:'grid-column:1/-1',role:'status'},s.url?'':'Audio link unavailable. Refresh or edit to replace the file.');
+  const refresh=el('button',{className:'mini secondary',type:'button',style:'justify-self:start'},'Refresh audio');
+  if(s.url)player.src=s.url;
+  else player.hidden=true;
+  let checkGeneration=0;
+  player.addEventListener('error',async()=>{
+    const generation=++checkGeneration;
+    status.textContent='Checking audio…';
+    if(/^https:/i.test(s.src)){status.textContent='Audio could not play. Use a direct audio file URL or upload an MP3/M4A.';return}
+    try{
+      const r=await fetch(player.src,{headers:{Range:'bytes=0-1'},cache:'no-store'});
+      const type=r.headers.get('Content-Type')||'';
+      if(generation!==checkGeneration){await r.body?.cancel();return}
+      if(!r.ok){let error='Audio request failed (HTTP '+r.status+').';try{const j=await r.json();if(j.error)error=j.error+' (HTTP '+r.status+').'}catch{}status.textContent=error+' Refresh audio to retry.';return}
+      await r.body?.cancel();
+      status.textContent=type.startsWith('audio/')?'Audio file reached the browser, but could not be decoded. Try replacing it with an MP3 (MPEG Layer III) or AAC M4A.':'Storage returned a non-audio response. Refresh audio or replace the file.';
+    }catch(e){if(generation===checkGeneration)status.textContent='Could not reach audio storage. Refresh audio and retry.'}
+  });
+  player.addEventListener('playing',()=>{status.textContent='';document.querySelectorAll('#songs audio').forEach(a=>{if(a!==player)a.pause()})});
+  refresh.onclick=async()=>{++checkGeneration;refresh.disabled=true;status.textContent='Refreshing audio…';try{
+    const j=await req('admin/song-preview?id='+encodeURIComponent(s.id));if(!j.url)throw Error('Audio link unavailable');
+    player.src=j.url;player.hidden=false;player.load();status.textContent='Audio refreshed. Press play.';
+  }catch(e){status.textContent=e.message}finally{refresh.disabled=false}};
+  return [player,status,refresh];
+}
+function renderSongs(){
+  const box=$('#songs');box.replaceChildren();$('#song-count').textContent=S.songs.length+' tracks · '+S.songs.filter(s=>s.active).length+' available to buyers';
+  if(!S.songs.length)box.append(el('p',{className:'empty-state'},'No songs yet. Add your first one above.'));
+  for(const s of S.songs){
+    const edit=el('button',{className:'mini secondary',type:'button'},'Edit'),del=el('button',{className:'mini danger',type:'button'},'Delete');
+    edit.onclick=()=>startEdit(s);
+    del.onclick=async()=>{const used=S.gifts.filter(g=>g.song_id===s.id).length;if(!confirm(`Delete “${s.title}”?`+(used?`\n${used} gift(s) use it and will play no music.`:'')))return;try{await post('admin/songs',{action:'delete',id:s.id});toast('Deleted','ok');await reload()}catch(e){toast(e.message,'error')}};
+    box.append(el('div',{className:'song'+(s.active?'':' off')},
+      el('div',{},el('b',{},s.title),el('small',{className:'hint'},(s.artist||'Unknown artist')+(s.active?'':' · hidden from buyers')+' · used by '+S.gifts.filter(g=>g.song_id===s.id).length+' gifts'),el('div',{className:'tags'},...s.templates.map(t=>el('span',{className:'pill'},t)))),
+      el('div',{},edit,' ',del),
+      ...songPlayer(s)))}}
+function startEdit(s){pendingUpload=null;editing=s;const f=$('#sf').elements;f.title.value=s.title;f.artist.value=s.artist;f.url.value=/^https:/.test(s.src)?s.src:'';f.file.value='';f.active.checked=s.active;$('#sf-title').textContent='Edit song';$('#sf-save').textContent='Update song';$('#sf-cancel').hidden=false;
+  $('#sf-tpl').replaceChildren();renderTplChecks();scrollTo({top:0,behavior:'smooth'});toast('Pick a new file or link only if you want to replace the audio.')}
+function endEdit(){pendingUpload=null;editing=null;const f=$('#sf');f.reset();$('#sf-title').textContent='Add a song';$('#sf-save').textContent='Save song';$('#sf-cancel').hidden=true;$('#sf-tpl').replaceChildren();renderTplChecks()}
+$('#sf-cancel').onclick=endEdit;
+$('#sf').elements.file.addEventListener('change',()=>{pendingUpload=null});
+const TYPES={mp3:'audio/mpeg',m4a:'audio/mp4',ogg:'audio/ogg'};
+$('#sf').onsubmit=async e=>{e.preventDefault();const f=e.target.elements,b=$('#sf-save');b.disabled=true;
+  try{
+    let src=editing?editing.src:'';const file=f.file.files[0],url=f.url.value.trim();
+    const templates=[...$('#sf-tpl').querySelectorAll('input:checked')].map(i=>i.value);
+    if(!f.title.value.trim())throw Error('Enter a song title');
+    if(!templates.length)throw Error('Pick at least one template');
+    if(file){
+      if(file.size>15*1024*1024)throw Error('Maximum 15 MB');
+      const ext=file.name.split('.').pop().toLowerCase(),type=TYPES[ext]||file.type;
+      if(!Object.values(TYPES).includes(type)&&type!=='audio/x-m4a')throw Error('Use MP3, M4A or OGG');
+      if(pendingUpload?.file===file)src=pendingUpload.key;
+      else {toast('Uploading…');const uploaded=await req('admin/upload',{method:'POST',raw:file,type});
+        if(!uploaded.key)throw Error('Upload did not return a storage key');
+        src=uploaded.key;pendingUpload={file,key:src};}
+    }
+    else if(url)src=url;
+    if(!src)throw Error('Upload a file or paste a link');
+    const body={title:f.title.value,artist:f.artist.value,src,templates,active:f.active.checked};
+    await post('admin/songs',editing?{...body,action:'update',id:editing.id}:{...body,action:'create'});
+    toast('Saved','ok');endEdit();await reload()}
+  catch(err){if(err.status===404)pendingUpload=null;toast(err.message,'error')}finally{b.disabled=false}};
+
+/* ---------- Templates ---------- */
+function renderTemplates(){
+  const box=$('#tpls');box.replaceChildren();
+  for(const t of S.templates){
+    const opts=S.songs.filter(s=>s.templates.includes(t.id));
+    const en=el('input',{type:'checkbox',checked:t.enabled}),pr=el('input',{type:'number',min:1,max:10000,step:1,value:t.price/100}),ds=el('select',{},el('option',{value:''},'No default music'),...opts.map(s=>el('option',{value:s.id,selected:s.id===t.defaultSong},s.title)));
+    const save=el('button',{type:'button'},'Save');
+    save.onclick=async()=>{if(save.disabled)return;const rupees=Number(pr.value);if(!Number.isFinite(rupees)||rupees<1||rupees>10000)return toast('Price must be ₹1 to ₹10,000','error');
+      save.disabled=true;save.textContent='Saving…';try{await post('admin/template',{id:t.id,enabled:en.checked,price:Math.round(rupees*100),defaultSong:ds.value||null});toast('Saved','ok');await reload()}catch(e){toast(e.message,'error')}finally{save.disabled=false;save.textContent='Save'}};
+    box.append(el('div',{className:'panel template-card'},el('h3',{},t.id[0].toUpperCase()+t.id.slice(1)),
+      el('label',{className:'check'},en,el('span',{},'Accepting new orders')),
+      el('div',{className:'grid2'},el('div',{},el('label',{},'Price (₹)',pr,el('span',{className:'hint'},'Default is '+inr(t.defaultPrice)))),el('div',{},el('label',{},'Pre-selected song',ds))),save))}}
+boot();
+</script></body></html>

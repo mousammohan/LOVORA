@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><meta name="theme-color" content="#190f14">
+<title>Find my link — LoveNote</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap">
+<link rel="stylesheet" href="/css/main.css?v=midnight-rose-1"><link rel="stylesheet" href="/css/responsive.css?v=1">
+<link rel="stylesheet" href="/css/device-layout.css?v=1"></head><body class="site-page">
+<div id="site-header"></div>
+<main class="container narrow"><div class="page-head"><h1 style="font-size:clamp(34px,6vw,54px)">Paid but no link?</h1><p>Don't pay again. Your payment ID brings your link back.</p></div>
+<section class="card" style="margin-top:20px"><form id="f"><label>Payment ID <span class="hint">starts with pay_ — find it in your UPI/bank receipt or Razorpay email</span><input name="pid" placeholder="pay_AbCd1234EfGh56" required autocomplete="off"></label><button>Find my gift</button></form><div id="res" class="done" style="margin-top:16px"></div></section>
+<section class="card" id="device" hidden style="margin-top:20px"><h3>Gifts on this device</h3><div id="list"></div></section></main>
+<div id="site-footer"></div>
+<script src="/js/common.js?v=cream-rose-46-single-close"></script>
+<script>
+const show=(id)=>{const u=location.origin+'/g/'+id;$('#res').innerHTML=`<p>Found it 🎉</p><div class="linkbox"><input readonly value="${u}"><button type="button" id="c">Copy</button></div><a class="btn" href="/g/${id}">Open gift</a>`;$('#c').onclick=async()=>{await navigator.clipboard.writeText(u);toast('Link copied','ok')}};
+$('#f').onsubmit=async e=>{e.preventDefault();const b=e.submitter||$('#f button');busy(b,true);try{const j=await api('recover',{paymentId:e.target.pid.value});show(j.id)}catch(err){toast(err.message,'error')}finally{busy(b,false)}};
+const s=saved();if(s.length){$('#device').hidden=false;$('#list').innerHTML=s.map(g=>`<div class="order"><div class="meta"><b></b><span class="hint">${new Date(g.t).toLocaleDateString()}</span></div><a class="btn" href="/g/${g.id}">Open</a></div>`).join('');$('#list').querySelectorAll('b').forEach((el,i)=>el.textContent=s[i].name)}
+</script></body></html>

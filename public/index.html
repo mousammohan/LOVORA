@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><meta name="theme-color" content="#190f14">
+<meta name="description" content="Create a personalized surprise page in 2 minutes and send it as a link. No sign-up.">
+<title>LoveNote — Personalized digital gifts that feel real</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fraunces:wght@600;700;800&family=Kalam:wght@700&family=Outfit:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/css/main.css?v=occasion-contrast-3"><link rel="stylesheet" href="/css/responsive.css?v=1">
+<link rel="stylesheet" href="/css/device-layout.css?v=2"></head><body class="site-page keepsake-home">
+<div id="site-header"></div>
+<nav class="chips" id="chips" aria-label="Occasions"></nav>
+<main class="container">
+<section class="keepsake-hero" aria-labelledby="hero-title">
+  <div class="keepsake-stage">
+    <div class="tag-hanger" aria-hidden="true"></div><div class="stage-ribbon" aria-hidden="true"></div>
+    <button type="button" class="gift-tag" id="flip-tag" aria-label="Flip gift tag" aria-pressed="false">
+      <span class="tag-inner">
+        <span class="tag-face tag-front"><svg class="tag-bow" viewBox="0 0 100 55" aria-hidden="true"><defs><linearGradient id="bow-pink" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ee9aab"/><stop offset=".5" stop-color="#cb4e72"/><stop offset="1" stop-color="#a72a52"/></linearGradient></defs><path d="M48 20C29 2 7 0 8 17c0 18 21 17 41 7M52 20C71 2 93 0 92 17c0 18-21 17-41 7" fill="url(#bow-pink)" stroke="#a83e5d" stroke-width=".8"/><path d="m48 22-22 30-4-14-13 1 32-20M53 22l22 30 4-14 13 1-32-20" fill="url(#bow-pink)"/><rect x="43" y="16" width="14" height="13" rx="4" fill="#b63860"/></svg><small>FOR YOU</small><strong id="tagname">Ananya</strong><em>with love ♡</em></span>
+        <span class="tag-face tag-back"><small>A LITTLE MAGIC INSIDE</small><span>A bow to pull<br>A cake to cut<br>A letter from the heart</span><em>just for you ♡</em></span>
+      </span>
+    </button>
+    <span class="tag-hint" aria-hidden="true">↖ tap to flip</span>
+    <div class="gift-phone" aria-label="Illustration of a LovNote birthday gift">
+      <div class="phone-sparkles" aria-hidden="true">✦ · ✧</div>
+      <div class="phone-card"><span aria-hidden="true">🎁</span><small>A SURPRISE FOR</small><strong id="phonename">Ananya</strong><em>Made with love, just for you.</em></div>
+      <button type="button" class="phone-unwrap" id="phone-unwrap">Open the gift →</button>
+      <small class="phone-caption">A little birthday magic</small>
+    </div>
+    <span class="stage-heart" aria-hidden="true">♡</span><span class="stage-sparkle" aria-hidden="true">✧</span>
+  </div>
+  <div class="keepsake-copy">
+    <p class="home-eyebrow">NO SIGN-UP · SENT AS ONE LINK</p>
+    <h1 id="hero-title">Who is it for?</h1>
+    <form class="gift-start" id="start" action="/birthday"><a href="/girlfriend" id="resume-girlfriend-draft" class="btn secondary" hidden style="width:100%;margin-bottom:.85rem">Continue your saved Girlfriend gift →</a>
+      <input id="who" name="name" placeholder="NAME" aria-label="Recipient name" maxlength="80" autocomplete="off">
+      <p class="gift-description">Their name goes on the tag. Inside: a bow to pull, a cake, balloons, <strong>your photos</strong> and <strong>a letter in your words.</strong></p>
+      <div class="gift-price"><strong class="price-stamp"><b data-birthday-price>₹99</b></strong><div class="price-copy"><strong class="price-head">One-time payment</strong><span>Pay by UPI · Share one link</span><small>Valid for 90 days</small></div></div>
+      <button type="submit" class="gift-create-cta">Create their surprise <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
+      <p class="gift-preview-note"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.5"/></svg> Preview for free before you pay.</p>
+    </form>
+  </div>
+</section>
+<section id="gifts" class="occasion-section">
+  <h2>Pick the occasion</h2>
+  <p class="occasion-intro">Birthday and Girlfriend are ready today. More gifts are on the way.</p>
+  <div class="occ" id="occ"></div>
+  <button type="button" class="secondary show-occasions" id="show-occasions" aria-controls="occ" aria-expanded="false" hidden>Show more</button>
+</section>
+<section id="how" class="home-how"><h2>Three steps, all on your phone</h2><div class="grid steps">
+  <div class="card"><h3>Fill it in</h3><p>Their name, a few photos and a letter.</p></div>
+  <div class="card"><h3>Watch it free, then pay <span data-birthday-price>₹99</span></h3><p>Walk through the whole gift first. Pay by UPI only if you like it.</p></div>
+  <div class="card"><h3>Send the link</h3><p>On WhatsApp or anywhere. It stays live for 90 days.</p></div></div></section>
+<section id="faq" class="faq home-faq"><h2>Ask us anything before you pay</h2>
+  <p>Everything you need to know before creating your gift.</p>
+  <details><summary>Can I see it before I pay?</summary><p>Yes. Every gift has a free preview with your own names and photos, exactly as they will see it. You pay only when you are happy with it.</p></details>
+  <details><summary>Do I need an account?</summary><p>No. There is no sign-up and no password. You get a private link when you pay.</p></details>
+  <details><summary>How do I send it to them?</summary><p>After payment you get one link. Copy it or share it on WhatsApp.</p></details>
+  <details><summary>How long does it stay live?</summary><p>90 days from the day you pay.</p></details>
+  <details><summary>Can it open at exactly midnight?</summary><p>Yes. On the birthday gift, pick their birthday and choose "keep it locked until 12:00 am". Until then they see a countdown and nothing else.</p></details>
+  <details><summary>Who else can see our photos?</summary><p>Photos are stored privately and are only shown through your gift link. Anyone who has the link can open the gift, so send it only to the person it is for.</p></details>
+  <details><summary>Money left my account but I didn't get a link</summary><p>Don't pay again. Open <a href="/find" style="color:var(--rose);background:none;padding:0;box-shadow:none;display:inline">Find my link</a> and enter your payment ID, or look under "Gifts on this device" if you paid from the same phone.</p></details>
+</section>
+<section class="help-box birthday-callout"><div class="cake-illustration" aria-hidden="true"><svg viewBox="0 0 170 142" role="presentation"><defs><linearGradient id="cake-icing" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe2d6"/><stop offset="1" stop-color="#e78b9d"/></linearGradient><linearGradient id="cake-side" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f8a8b4"/><stop offset="1" stop-color="#ca4e72"/></linearGradient></defs><ellipse cx="85" cy="126" rx="74" ry="12" fill="#e6b9ac" opacity=".5"/><ellipse cx="85" cy="122" rx="73" ry="10" fill="#fff3df"/><path d="M29 67v46c0 21 112 21 112 0V67Z" fill="url(#cake-side)"/><path d="M29 84c22 13 90 13 112 0v9c-24 12-88 12-112 0Z" fill="#ffd8c8"/><ellipse cx="85" cy="68" rx="56" ry="18" fill="url(#cake-icing)"/><path d="M29 68c10 12 14 8 21 10 8 2 7 13 16 10 7-3 6-8 17-7 11 1 9 12 18 9 9-3 8-9 18-10 10-1 13 3 22-12" fill="none" stroke="#ffe3d7" stroke-width="7" stroke-linecap="round"/><g fill="#bc3954"><circle cx="51" cy="61" r="9"/><circle cx="67" cy="56" r="8"/><circle cx="102" cy="56" r="8"/><circle cx="119" cy="62" r="9"/></g><rect x="81" y="29" width="8" height="34" rx="2" fill="#fff4e5"/><path d="m81 35 8-5m-8 14 8-5m-8 14 8-5m-8 14 8-5" stroke="#c84469" stroke-width="2"/><path class="cake-flame-shape" d="M85 5c-4 8-10 13-7 19 3 8 14 7 15-1 1-6-5-11-8-18Z" fill="#f6ae4b"/><path d="M85 15c-2 4-4 6-3 9 1 3 6 3 7-1 0-3-3-6-4-8Z" fill="#fff1aa"/></svg></div><div><h2>Make a wish first.</h2><p>Set a birthday countdown, blow out the candle and swipe to cut the cake. Ready the moment you pay.</p><a class="btn" href="/birthday">Make a birthday gift</a></div></section>
+<section class="help-box recovery-callout"><div class="recovery-gift" aria-hidden="true"><svg viewBox="0 0 84 84"><rect x="12" y="34" width="60" height="42" rx="5" fill="#f2a5b3"/><rect x="8" y="25" width="68" height="14" rx="5" fill="#ffd4da"/><path d="M36 26h12v50H36z" fill="#bd4267"/><path d="M42 26C12 25 12 1 27 7c8 3 12 11 15 19m0 0C72 25 72 1 57 7c-8 3-12 11-15 19" fill="none" stroke="#bd4267" stroke-width="5" stroke-linecap="round"/></svg></div><div><h3>Paid but no link?</h3><p>Don't pay again. Recover your gift using your payment ID or find gifts saved on this device.</p></div><a class="btn secondary" href="/find">Find my link →</a></section>
+</main>
+<dialog id="occasion-picker" class="occasion-picker" aria-labelledby="picker-title" aria-describedby="picker-description">
+  <div class="picker-shell">
+    <div class="picker-top"><span class="picker-kicker">A LITTLE MAGIC FOR SOMEONE SPECIAL</span><button type="button" id="picker-close" class="picker-close" aria-label="Close occasion picker" autofocus><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <div class="picker-paper-heading"><h2 id="picker-title">Pick their surprise</h2><svg class="picker-pencil-heart" viewBox="0 0 52 46" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M25 37C15 29 5 23 7 14C9 5 20 6 25 16C29 5 40 4 44 12C49 23 34 33 25 37Z"/><path d="m3 6 4 3m37-7-3 4m7 25 3 2"/></svg></div>
+    <p id="picker-description">Every occasion holds a little magic. Pick one to make it yours.</p>
+    <div class="picker-recipient" id="picker-recipient" hidden></div>
+    <div class="picker-book" aria-roledescription="carousel" role="region" aria-label="Gift occasions">
+      <div id="picker-options" class="picker-options"></div>
+      <div class="picker-controls">
+        <button type="button" id="picker-prev" class="picker-page-arrow" aria-label="Previous occasion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button>
+        <div class="picker-progress"><div id="picker-dots" class="picker-dots" aria-label="Choose occasion"></div><span id="picker-count" aria-live="polite"></span></div>
+        <button type="button" id="picker-next" class="picker-page-arrow" aria-label="Next occasion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+      </div>
+      <div class="picker-swipe-hint">Swipe to discover more</div>
+    </div>
+  </div>
+</dialog>
+<div id="site-footer"></div>
+<script src="/js/common.js?v=gf-launch-1"></script><script>(()=>{const key="lovnote:girlfriend:resume",ttl=600000;let timer=0;
+function cleanupExpired(){if(!window.indexedDB)return;try{const r=indexedDB.open("lovnote-private-drafts",1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains("drafts"))r.result.createObjectStore("drafts")};r.onsuccess=()=>{const db=r.result;try{const tx=db.transaction("drafts","readwrite"),store=tx.objectStore("drafts"),get=store.get("girlfriend-v1");get.onsuccess=()=>{const s=get.result;if(s&&(!Number.isFinite(s.updated)||s.updated+ttl<=Date.now()))store.delete("girlfriend-v1")};tx.oncomplete=tx.onabort=tx.onerror=()=>db.close()}catch{db.close()}}}catch{}}
+function showResume(){clearTimeout(timer);try{const value=localStorage.getItem(key),expires=Number(value),valid=Number.isFinite(expires)&&expires>Date.now();document.getElementById("resume-girlfriend-draft").hidden=!valid;if(valid)timer=setTimeout(showResume,Math.max(0,expires-Date.now())+25);else if(value!==null){localStorage.removeItem(key);cleanupExpired()}}catch{}}
+showResume();addEventListener("pageshow",showResume);addEventListener("storage",e=>{if(e.key===key||e.key===null)showResume()})})();</script>
+<script>
+// Shared outline style for all seven occasion navigation icons.
+const occasionIcons={"birthday":"<path d=\"M4 21h16M5 21v-9a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v9M5 15c2 0 2-2 4-2s2 2 3 2 2-2 4-2 2 2 3 2M8 10V7m4 3V7m4 3V7M8 4v.5m4-1.5v1.5m4-.5v.5\"/>","girlfriend":"<path d=\"M20.8 8.6c0 4.1-4.7 7.5-8.8 11-4.1-3.5-8.8-6.9-8.8-11a4.8 4.8 0 0 1 8.8-2.7 4.8 4.8 0 0 1 8.8 2.7Z\"/>","friendship":"<path d=\"m2 11 4-6 4 2m12 4-4-6-3 1-3-1-4 4a2 2 0 0 0 3 3l2-2 6 6M2 11l4 3m16-3-3 3m-8 5-1 1-5-5a1.4 1.4 0 0 1 2-2l5 5a1.4 1.4 0 0 1-1 2Zm1-2 2 2a1.4 1.4 0 0 0 2-2l-2-2m2 2a1.4 1.4 0 0 0 2-2l-2-2\"/>","anniversary":"<circle cx=\"9\" cy=\"13\" r=\"6\"/><circle cx=\"15\" cy=\"13\" r=\"6\"/><path d=\"M12 3v2m-3-1 1 1m5-1-1 1\"/>","proposal":"<path d=\"m8 5 2-3h4l2 3-4 4-4-4Zm0 0h8\"/><path d=\"M8 8a7 7 0 1 0 8 0\"/>","apology":"<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"m3 7 9 6 9-6M3 17l5-4m13 4-5-4\"/>","puzzle":"<path d=\"M12 3H5a2 2 0 0 0-2 2v5h2a2 2 0 1 1 0 4H3v5a2 2 0 0 0 2 2h5v-2a2 2 0 1 1 4 0v2h5a2 2 0 0 0 2-2v-5h-2a2 2 0 1 1 0-4h2V5a2 2 0 0 0-2-2h-5v2a2 2 0 1 1-4 0V3Z\"/>"};
+function chipIcon(id){return `<svg class="chip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${occasionIcons[id]||occasionIcons.girlfriend}</svg>`}
+$('#chips').innerHTML=OCCASIONS.map(([id,n,,,r])=>`<a href="${r?'/'+id:'#gifts'}"${r?' class="chip-ready"':''}>${chipIcon(id)}<span>${n}</span></a>`).join('');
+const occasions=$('#occ'),more=$('#show-occasions');
+const giftIllustration='<svg class="paper-present" viewBox="0 0 120 116" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="gift-sketch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(26)"><path d="M1 0V7M4 0V7" stroke="#b44965" stroke-width=".75" opacity=".55"/></pattern></defs><g stroke="#783144" stroke-width="1.7" stroke-linejoin="round"><path d="M23 48L97 48L92 102Q59 106 28 101Z" fill="#f4afbb"/><path d="M23 48L97 48L92 102Q59 106 28 101Z" fill="url(#gift-sketch)"/><path d="M18 40L102 39L99 54L20 55Z" fill="#f8d2d6"/><path d="M18 40L102 39L99 54L20 55Z" fill="url(#gift-sketch)"/><path d="M53 40L66 40L67 103L52 103Z" fill="#fbdfdb"/><path d="M57 37C23 39 20 21 32 12C45 3 59 26 60 34C61 26 76 5 89 13C103 22 93 39 64 37" fill="#dc718c"/><path d="M57 36C36 29 29 17 38 17C47 17 54 28 57 36M64 35C74 18 88 14 90 22C90 28 73 34 64 35" fill="#ffe0e0"/><path d="M54 34L38 58L49 54L51 64L61 39M65 35L83 57L72 54L70 63L61 40" fill="#e78a9d"/><rect x="54" y="30" width="13" height="12" rx="4" fill="#db718b"/></g></svg>';
+// Independent vector image files, rendered at native device resolution.
+function occasionArtwork(id,e,n){
+  const known=['birthday','girlfriend','friendship','anniversary','proposal','apology','puzzle'];
+  const art=known.includes(id)?id:'puzzle';
+  return `<div class="occasion-art minimal-art art-${art}" aria-hidden="true"><img src="/images/occasion-${art}-sharp-v2.svg" alt="" width="1200" height="1072" decoding="async" draggable="false"></div>`;
+}
+
+occasions.innerHTML=OCCASIONS.map(([id,n,e,d,r],i)=>{
+  const art=`${occasionArtwork(id,e,n)}<div class="occasion-title"><h3>${n}</h3>${r?'<span class="pr" data-gift-price="'+id+'">₹99</span>':'<span class="pill">SOON</span>'}</div><p>${d}</p>`;
+  return r?`<a class="card" href="/${id}" data-occ="${i}">${art}</a>`:`<article class="card soon" data-occ="${i}">${art}</article>`;
+}).join('');
+// A one-page-at-a-time scrapbook. Existing catalog remains the source of availability.
+const picker=$('#occasion-picker'),pickerOptions=$('#picker-options'),startForm=$('#start'),pickerRecipient=$('#picker-recipient');
+pickerOptions.innerHTML=OCCASIONS.map(([id,n,e,d,ready],i)=>{
+  const art=occasionArtwork(id,e,n).replaceAll('gift-sketch','picker-gift-sketch');
+  const content=`${art}<div class="picker-card-title"><strong>${n}</strong>${ready?'<span class="picker-price" data-gift-price="'+id+'">₹99</span>':'<span class="picker-soon">Coming soon</span>'}</div><p>${d}</p>`;
+  return `<article class="picker-card ${ready?'picker-ready':'picker-unavailable'}" data-page="${i}" role="group" aria-roledescription="slide" aria-label="${i+1} of ${OCCASIONS.length}: ${n}"${i?' hidden':''}>${content}${ready?`<button type="button" class="picker-action" data-gift="${id}">Make it yours <svg class="picker-action-arrow" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 15 15 5M7 5h8v8"/></svg></button>`:''}</article>`;
+}).join('');
+
+const pickerPages=Array.from(pickerOptions.querySelectorAll('[data-page]'));
+const pickerPrev=$('#picker-prev'),pickerNext=$('#picker-next'),pickerDots=$('#picker-dots'),pickerCount=$('#picker-count');
+pickerDots.innerHTML=OCCASIONS.map(([,n],i)=>`<button type="button" data-slide="${i}" aria-label="Show ${n}"><span></span></button>`).join('');
+const dotButtons=Array.from(pickerDots.querySelectorAll('[data-slide]'));
+let pickerIndex=0,pickerTrigger=null,pickerAudio=null,paperBuffer=null;
+function paperTurn(){
+  try{
+    const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;
+    if(!pickerAudio)pickerAudio=new Audio();
+    const ctx=pickerAudio;
+    if(!paperBuffer){
+      const length=Math.floor(ctx.sampleRate*.16);paperBuffer=ctx.createBuffer(1,length,ctx.sampleRate);
+      const data=paperBuffer.getChannelData(0);let prev=0;
+      for(let i=0;i<length;i++){const t=i/length;prev=.78*prev+.22*(Math.random()*2-1);data[i]=prev*Math.pow(Math.sin(Math.PI*t),1.6);}
+    }
+    const play=()=>{if(!picker.open)return;const src=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();src.buffer=paperBuffer;filter.type='bandpass';filter.frequency.value=1700;filter.Q.value=.65;gain.gain.value=.24;src.connect(filter);filter.connect(gain);gain.connect(ctx.destination);src.start();};
+    if(ctx.state==='suspended')ctx.resume().then(play).catch(()=>{});else if(ctx.state==='running')play();
+  }catch{} // Sound is optional and never blocks a page turn.
+}
+let pointerStart=null,ignorePickerClickUntil=0,pickerTurning=false,pickerMotion=[],pickerTurnId=0,pickerTurnTimer=0;
+const pickerReduced=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let pickerMultiTouch=false,pickerDragFrame=0,pickerDragPose=null;
+function stopPickerFrame(){if(pickerDragFrame)cancelAnimationFrame(pickerDragFrame);pickerDragFrame=0;pickerDragPose=null;}
+function queuePickerDrag(dx,dy){pickerDragPose={dx,dy};if(!pickerDragFrame)pickerDragFrame=requestAnimationFrame(()=>{pickerDragFrame=0;const p=pickerDragPose;pickerDragPose=null;if(p&&pointerStart?.dragging)dragStack(p.dx,p.dy);});}
+const pickerZoomed=()=> (window.visualViewport?.scale||1)>1.06;
+function cancelPickerDrag(){
+  const start=pointerStart;pointerStart=null;stopPickerFrame();
+  if(start&&start.kind==='pointer'&&pickerOptions.hasPointerCapture(start.id))try{pickerOptions.releasePointerCapture(start.id)}catch{}
+  if(start?.dragging){ignorePickerClickUntil=Date.now()+450;showPickerPage(pickerIndex,false,false);}
+}
+function syncPickerZoom(){
+  const zoomed=pickerZoomed();
+  picker.classList.toggle('picker-zoomed',zoomed);
+  if(picker.open&&zoomed&&pointerStart)cancelPickerDrag();
+}
+window.visualViewport?.addEventListener('resize',syncPickerZoom,{passive:true});
+picker.addEventListener('touchstart',e=>{
+  if(e.touches.length>1){pickerMultiTouch=true;ignorePickerClickUntil=Date.now()+450;cancelPickerDrag();}
+  else if(e.touches.length===1&&!pointerStart)pickerMultiTouch=false;
+},{capture:true,passive:true});
+function pickerTouchFinished(e){
+  if(pickerMultiTouch){ignorePickerClickUntil=Date.now()+450;if(e.touches.length===0)pickerMultiTouch=false;}
+}
+picker.addEventListener('touchend',pickerTouchFinished,{capture:true,passive:true});
+picker.addEventListener('touchcancel',pickerTouchFinished,{capture:true,passive:true});
+
+function clearPickerMotion(){
+  stopPickerFrame();pickerTurnId++;pickerTurning=false;clearTimeout(pickerTurnTimer);pickerTurnTimer=0;
+  pickerMotion.forEach(animation=>animation.cancel());pickerMotion=[];
+}
+function showPickerPage(next,animate=true,sound=true){
+  const index=Math.max(0,Math.min(pickerPages.length-1,next)),old=pickerIndex;
+  clearPickerMotion();pickerIndex=index;
+  pickerPages.forEach((page,i)=>{
+    const offset=i-index;
+    page.hidden=Math.abs(offset)>1;
+    page.classList.remove('picker-rest','picker-enter-next','picker-enter-prev','picker-stack-active','picker-stack-left','picker-stack-right','picker-stack-reveal','picker-stack-arriving');
+    page.style.removeProperty('--drag-x');page.style.removeProperty('--drag-y');page.style.removeProperty('--drag-r');
+    page.style.removeProperty('--reveal-x');page.style.removeProperty('--reveal-r');page.style.removeProperty('--reveal-scale');page.style.removeProperty('--reveal-opacity');
+    if(offset===0)page.classList.add('picker-stack-active','picker-rest');
+    else if(offset===-1)page.classList.add('picker-stack-left');
+    else if(offset===1)page.classList.add('picker-stack-right');
+    page.inert=offset!==0;
+    if(offset===0)page.removeAttribute('aria-hidden');else page.setAttribute('aria-hidden','true');
+    page.querySelectorAll('button').forEach(button=>{button.tabIndex=offset===0?0:-1;});
+  });
+  pickerPrev.disabled=index===0;pickerNext.disabled=index===pickerPages.length-1;
+  dotButtons.forEach((dot,i)=>{if(i===index)dot.setAttribute('aria-current','true');else dot.removeAttribute('aria-current');});
+  pickerCount.textContent=(index+1)+' / '+pickerPages.length;
+  if(sound&&index!==old)paperTurn();
+}
+function dragStack(dx,dy){
+  const active=pickerPages[pickerIndex],step=dx<0?1:-1,neighbor=pickerPages[pickerIndex+step];
+  const x=neighbor?dx:dx*.22;
+  active.classList.remove('picker-rest');
+  active.style.setProperty('--drag-x',x+'px');
+  active.style.setProperty('--drag-y',Math.max(-12,Math.min(12,dy*.12))+'px');
+  active.style.setProperty('--drag-r',12*Math.tanh(x/155)+'deg');
+  pickerPages.forEach(page=>page.classList.remove('picker-stack-reveal'));
+  if(neighbor&&Math.abs(dx)>2){
+    const raw=Math.min(1,Math.abs(dx)/180),f=raw*raw*(3-2*raw);
+    neighbor.classList.add('picker-stack-reveal');
+    neighbor.style.setProperty('--reveal-x',(step*24*(1-f))+'px');
+    neighbor.style.setProperty('--reveal-r',(step*5*(1-f)-1.5*f)+'deg');
+    neighbor.style.setProperty('--reveal-scale',String(.945+.055*f));
+    neighbor.style.setProperty('--reveal-opacity',String(.92+.08*f));
+  }
+}
+function turnPicker(next,release={}){
+  if(pickerTurning||!Number.isFinite(next))return;
+  const index=Math.max(0,Math.min(pickerPages.length-1,next));
+  if(index===pickerIndex){snapPicker();return;}
+  const active=pickerPages[pickerIndex],target=pickerPages[index],direction=index>pickerIndex?-1:1;
+  // Audio starts inside the gesture; animation never waits for audio.
+  paperTurn();
+  if(pickerReduced()||typeof active.animate!=='function'){showPickerPage(index,false,false);return;}
+  pickerTurning=true;const turn=++pickerTurnId;
+  const from=getComputedStyle(active).transform;
+  // Retain the exact finger-driven pose of a revealed card, avoiding a jump on release.
+  const wasVisible=!target.hidden;
+  const targetPose=wasVisible?getComputedStyle(target):null;
+  const targetFrom=targetPose?targetPose.transform:null,targetOpacity=targetPose?targetPose.opacity:'.92';
+  target.hidden=false;target.classList.remove('picker-stack-left','picker-stack-right','picker-stack-reveal');
+  target.classList.add(direction<0?'picker-stack-right':'picker-stack-left');
+  target.classList.add('picker-stack-arriving');
+  target.inert=true;target.setAttribute('aria-hidden','true');
+  const incomingFrom=targetFrom||getComputedStyle(target).transform;
+  const distance=Math.max(pickerOptions.clientWidth,280)*1.13;
+  const remaining=Math.max(0,distance-Math.abs(release.dx||0));
+  const speed=Math.max(.65,Math.min(2.2,Math.abs(release.velocity||0)));
+  const duration=release.dx===undefined?420:Math.round(Math.max(280,Math.min(450,remaining/(speed+0.32))));
+  const outgoing='translate3d('+(direction*distance)+'px, 8px,0) rotate('+(direction*16-1.5)+'deg)';
+  try{
+  const out=active.animate([{transform:from,opacity:1},{opacity:1,offset:.65},{transform:outgoing,opacity:0}],{duration,easing:'cubic-bezier(.18,.66,.3,1)',fill:'forwards'});
+  const incoming=target.animate([{transform:incomingFrom,opacity:targetOpacity},{transform:'none',opacity:1}],{duration,easing:'cubic-bezier(.16,.84,.28,1)',fill:'forwards'});
+  pickerMotion=[out,incoming];
+  const finish=()=>{if(turn===pickerTurnId)showPickerPage(index,false,false);};
+  pickerTurnTimer=setTimeout(finish,duration+180);
+  Promise.allSettled(pickerMotion.map(animation=>animation.finished)).then(finish);
+  }catch{showPickerPage(index,false,false);}
+}
+function snapPicker(){
+  const visible=pickerPages.filter(page=>!page.hidden);
+  const poses=visible.map(page=>{const pose=getComputedStyle(page);return {page,transform:pose.transform,opacity:pose.opacity};});
+  showPickerPage(pickerIndex,false,false);
+  if(pickerReduced()||typeof pickerPages[pickerIndex].animate!=='function')return;
+  // Settle both the dragged paper and its exposed neighbor together.
+  pickerMotion=poses.filter(({page})=>!page.hidden).map(({page,transform,opacity})=>{
+    const end=getComputedStyle(page);
+    return page.animate([{transform,opacity},{transform:end.transform,opacity:end.opacity}],{duration:320,easing:'cubic-bezier(.2,.85,.3,1)'});
+  });
+}
+pickerPrev.addEventListener('click',()=>turnPicker(pickerIndex-1));
+pickerNext.addEventListener('click',()=>turnPicker(pickerIndex+1));
+pickerDots.addEventListener('click',e=>{const dot=e.target.closest('[data-slide]');if(dot)turnPicker(Number(dot.dataset.slide));});
+// Touch Events own finger gestures on iOS/Android; Pointer Events are for mouse/pen.
+// Never capture a touch pointer or prevent a multi-touch/pinch gesture.
+function beginPickerDrag(kind,id,x,y){
+  if(pickerTurning||pickerMultiTouch||pickerZoomed())return;
+  clearPickerMotion();pointerStart={kind,id,x,y,time:performance.now(),lastX:x,lastTime:performance.now(),velocity:0,dragging:false};
+}
+function movePickerDrag(x,y){
+  const start=pointerStart;if(!start)return false;
+  if(pickerMultiTouch||pickerZoomed()){cancelPickerDrag();return false;}
+  const dx=x-start.x,dy=y-start.y;
+  if(!start.dragging){
+    if(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)*1.25){pointerStart=null;return false;}
+    if(Math.abs(dx)<6||Math.abs(dx)<Math.abs(dy)*1.12)return false;
+    start.dragging=true;
+  }
+  const now=performance.now(),dt=now-start.lastTime;
+  if(dt>0){const v=(x-start.lastX)/dt;start.velocity=.65*start.velocity+.35*v;start.lastX=x;start.lastTime=now;}
+  if(!pickerReduced())queuePickerDrag(dx,dy);
+  return true;
+}
+function endPickerDrag(x,y,cancel=false){
+  const start=pointerStart;if(!start)return;
+  if(pickerMultiTouch||pickerZoomed()){cancelPickerDrag();return;}
+  pointerStart=null;stopPickerFrame();
+  if(start.kind==='pointer'&&pickerOptions.hasPointerCapture(start.id))try{pickerOptions.releasePointerCapture(start.id)}catch{}
+  if(!start.dragging)return;
+  ignorePickerClickUntil=Date.now()+450;
+  const dx=x-start.x,dy=y-start.y,next=pickerIndex+(dx<0?1:-1);
+  if(!pickerReduced()&&!cancel)dragStack(dx,dy); // flush the final pose before animating
+  const idle=performance.now()-start.lastTime;
+  const velocity=idle>100?0:Math.abs(start.velocity||dx/Math.max(1,performance.now()-start.time));
+  const committed=Math.abs(dx)>=Math.min(65,pickerOptions.clientWidth*.18)||(Math.abs(dx)>=28&&velocity>.4);
+  if(!cancel&&committed&&Math.abs(dx)>Math.abs(dy)*1.12&&next>=0&&next<pickerPages.length)turnPicker(next,{dx,velocity});
+  else snapPicker();
+}
+pickerOptions.addEventListener('touchstart',e=>{
+  if(e.touches.length!==1){cancelPickerDrag();return;}
+  const t=e.touches[0];
+  beginPickerDrag('touch',t.identifier,t.clientX,t.clientY);
+},{passive:true});
+pickerOptions.addEventListener('touchmove',e=>{
+  const start=pointerStart;if(!start||start.kind!=='touch')return;
+  if(e.touches.length!==1||pickerZoomed()){cancelPickerDrag();return;}
+  const t=Array.from(e.touches).find(t=>t.identifier===start.id);if(!t)return;
+  if(movePickerDrag(t.clientX,t.clientY)&&e.cancelable)e.preventDefault();
+},{passive:false});
+pickerOptions.addEventListener('touchend',e=>{
+  const start=pointerStart;if(!start||start.kind!=='touch')return;
+  if(e.touches.length){cancelPickerDrag();return;}
+  const t=Array.from(e.changedTouches).find(t=>t.identifier===start.id);
+  if(t){if(start.dragging&&e.cancelable)e.preventDefault();endPickerDrag(t.clientX,t.clientY);}
+  else cancelPickerDrag();
+},{passive:false});
+pickerOptions.addEventListener('touchcancel',()=>{if(pointerStart?.kind==='touch')cancelPickerDrag();},{passive:true});
+pickerOptions.addEventListener('pointerdown',e=>{
+  if(e.pointerType==='touch'||e.isPrimary===false||e.button!==0)return;
+  beginPickerDrag('pointer',e.pointerId,e.clientX,e.clientY);
+});
+pickerOptions.addEventListener('pointermove',e=>{
+  const start=pointerStart;if(!start||start.kind!=='pointer'||start.id!==e.pointerId)return;
+  if(movePickerDrag(e.clientX,e.clientY)&&!pickerOptions.hasPointerCapture(e.pointerId))try{pickerOptions.setPointerCapture(e.pointerId)}catch{}
+});
+pickerOptions.addEventListener('pointerup',e=>{if(pointerStart?.kind==='pointer'&&pointerStart.id===e.pointerId)endPickerDrag(e.clientX,e.clientY);});
+pickerOptions.addEventListener('pointercancel',e=>{if(pointerStart?.kind==='pointer'&&pointerStart.id===e.pointerId)cancelPickerDrag();});
+pickerOptions.addEventListener('lostpointercapture',e=>{if(e.target===pickerOptions&&pointerStart?.kind==='pointer'&&pointerStart.id===e.pointerId)cancelPickerDrag();});
+pickerOptions.addEventListener('dragstart',e=>e.preventDefault());
+picker.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();turnPicker(pickerIndex+(e.key==='ArrowRight'?1:-1));}});
+startForm.addEventListener('submit',e=>{
+  if(typeof picker.showModal!=='function')return;
+  e.preventDefault();if(picker.open)return;
+  pickerTrigger=e.submitter||startForm.querySelector('button[type="submit"]');
+  const name=$('#who').value.trim();
+  pickerRecipient.hidden=!name;pickerRecipient.textContent=name?'For '+name+' ♡':'';
+  showPickerPage(0,false,false);ignorePickerClickUntil=0;pointerStart=null;
+  pickerMultiTouch=false;syncPickerZoom();picker.showModal();$('#picker-close').focus({preventScroll:true});picker.scrollTop=0;
+});
+$('#picker-close').addEventListener('click',()=>picker.close());
+picker.addEventListener('click',e=>{if(e.target===picker)picker.close()});
+picker.addEventListener('close',()=>{cancelPickerDrag();pickerMultiTouch=false;showPickerPage(pickerIndex,false,false);if(pickerTrigger){pickerTrigger.focus({preventScroll:true});pickerTrigger=null}});
+pickerOptions.addEventListener('click',e=>{
+  if(pickerTurning||pickerMultiTouch||Date.now()<ignorePickerClickUntil){e.preventDefault();return;}
+  const button=e.target.closest('button[data-gift]');if(!button)return;
+  const choice=OCCASIONS.find(([id,,,,ready])=>id===button.dataset.gift&&ready);
+  if(!choice||choice[0]!==OCCASIONS[pickerIndex][0])return;
+  const url=new URL('/'+choice[0],location.origin),name=$('#who').value.trim();
+  if(name)url.searchParams.set('name',name);location.assign(url.href);
+});
+showPickerPage(0,false,false);
+let expanded=false;
+function showOccasions(){occasions.querySelectorAll('[data-occ]').forEach(el=>el.hidden=!expanded&&Number(el.dataset.occ)>=6);more.hidden=OCCASIONS.length<=6;more.innerHTML=expanded?'Show less <span aria-hidden="true">⌃</span>':'Show more <span aria-hidden="true">⌄</span>';more.setAttribute('aria-expanded',String(expanded))}
+more.addEventListener('click',()=>{expanded=!expanded;showOccasions()});showOccasions();
+// Keep displayed prices aligned with the server-side checkout configuration.
+fetch('/api/config',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('config');return r.json()}).then(j=>{const p=j.templates?.birthday?.price;if(Number.isInteger(p)&&p>=100){const label='₹'+(p/100).toLocaleString('en-IN');document.querySelectorAll('[data-birthday-price]').forEach(el=>el.textContent=label)}document.querySelectorAll('[data-gift-price]').forEach(el=>{const v=j.templates?.[el.dataset.giftPrice]?.price;if(Number.isInteger(v)&&v>=100)el.textContent='₹'+(v/100).toLocaleString('en-IN')})}).catch(()=>{});
+$('#chips').addEventListener('click',e=>{const a=e.target.closest('a[href="#gifts"]');if(a){expanded=true;showOccasions()}});
+$('#who').addEventListener('input',e=>{const name=e.target.value.trim()||'Ananya';$('#tagname').textContent=name;$('#phonename').textContent=name});
+$('#flip-tag').addEventListener('click',e=>{const el=e.currentTarget;el.setAttribute('aria-pressed',String(el.classList.toggle('flipped')))});
+$('#phone-unwrap').addEventListener('click',()=>{const form=$('#start');form.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});$('#who').focus({preventScroll:true})});
+</script></body></html>

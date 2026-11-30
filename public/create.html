@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><meta name="theme-color" content="#fff1f4">
+<title>Create your surprise — LoveNote</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap">
+<link rel="stylesheet" href="/css/main.css?v=cream-rose-47-balanced-header"><link rel="stylesheet" href="/css/responsive.css?v=1">
+<link rel="stylesheet" href="/css/device-layout.css?v=1"></head><body class="site-page">
+<div id="site-header"></div>
+<main class="container narrow"><div class="page-head"><h1 style="font-size:clamp(36px,6vw,56px)">Create your surprise</h1><p>Fill in the details, preview it, then pay to get your private link.</p></div>
+<div class="notice" id="login-note" hidden>Please <a href="/account?next=/create">log in or register</a> before paying. Your form stays here.</div>
+<section class="card" style="margin-top:20px"><form id="gift" method="post" action="/api/checkout">
+  <div class="row"><label>Recipient<input name="name" required maxlength="80"></label><label>Your name<input name="sender" required maxlength="80"></label><label>Age <span class="hint">(optional)</span><input name="age" maxlength="10" inputmode="numeric"></label>
+  <label>Plan<select name="plan"><option value="basic">Basic — ₹99</option><option value="premium">Premium — ₹199</option><option value="luxury">Luxury — ₹399</option></select></label></div>
+  <div id="reasons"></div>
+  <label>Letter <span class="hint" id="count">0 / 5000</span><textarea name="letter" required maxlength="5000"></textarea></label>
+  <label>Photos <span class="hint">JPEG, PNG, WebP · max 10 MB each</span><input name="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple></label><div class="previews" id="thumbs"></div>
+  <label>Video <span class="hint">MP4 · max 10 MB · Premium or Luxury</span><input name="video" type="file" accept="video/mp4"></label>
+  <div class="actions"><button type="button" id="preview" class="secondary">Preview</button><button>Save and pay</button></div>
+</form><p id="status" role="status"></p></section></main>
+<div id="site-footer"></div>
+<script src="/js/common.js?v=cream-rose-46-single-close"></script><script src="/js/create.js"></script>
+</body></html>

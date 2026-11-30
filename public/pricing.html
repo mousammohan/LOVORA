@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><meta name="theme-color" content="#fff1f4">
+<title>Pricing — LoveNote</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap">
+<link rel="stylesheet" href="/css/main.css?v=cream-rose-47-balanced-header"><link rel="stylesheet" href="/css/responsive.css?v=1">
+<link rel="stylesheet" href="/css/device-layout.css?v=1"></head><body class="site-page">
+<div id="site-header"></div>
+<main class="container"><div class="page-head"><h1 style="font-size:clamp(36px,6vw,56px)">Choose your gift</h1><p>One-time payment. Your gift link stays live for 90 days.</p></div>
+<section><div class="grid" id="plans"></div></section></main>
+<div id="site-footer"></div>
+<script src="/js/common.js?v=cream-rose-46-single-close"></script>
+<script>
+// Only Birthday is currently supported by the live checkout.
+const plans=document.getElementById('plans');
+plans.innerHTML='<div class="card plan"><h3>Birthday gift</h3><div class="price" id="birthday-price">₹99</div><ul><li>Personalized photos and letter</li><li>Interactive birthday surprise</li><li>Free preview before payment</li><li>Shareable link, live for 90 days</li></ul><a class="btn" href="/birthday">Make a birthday gift</a></div>';
+fetch('/api/config',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('config');return r.json()}).then(j=>{const t=j.templates?.birthday;if(Number.isInteger(t?.price)&&t.price>=100)document.getElementById('birthday-price').textContent='₹'+(t.price/100).toLocaleString('en-IN');if(t?.enabled===false){const a=plans.querySelector('a');a.removeAttribute('href');a.textContent='Temporarily unavailable';a.setAttribute('aria-disabled','true')}}).catch(()=>{});
+</script></body></html>
