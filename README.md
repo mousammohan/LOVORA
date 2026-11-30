@@ -1,28 +1,64 @@
-# LoveNote — login-free gifts
+# Lovora — Personalized digital gifts
 
-Visitors never sign in. They build a gift, watch a free preview, pay ₹199 via Razorpay, and get a private link. Only the admin page uses a login.
+This is the Lovora rebranded starter based on the uploaded Lovenote source project. The front-end branding has been changed to Lovora. The original gift-building and recipient experience is retained in this starter.
 
-## Upgrade steps
-1. Back up GitHub and Supabase.
-2. Supabase SQL Editor: on a brand-new project run `schema.sql` first. Then run `migration-v2.sql` (if not already run), then `migration-v3.sql`, then `migration-v4.sql` (song library, template settings, private `lovenote-music` bucket). Keep the `lovenote-media` bucket private.
-3. Replace `public/`, `worker.js` in your repo with these. The old account-based files (`public/app.js`, `pricing.html`, `create.html`, `account.html`, `js/app.js`, `js/create.js`, `js/account.js`) have been removed; delete them from your repo too if still present.
-4. Cloudflare variables stay the same: SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, SUPABASE_SECRET_KEY, RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET, RAZORPAY_WEBHOOK_SECRET, ADMIN_USER_ID. Keep the `payment.captured` webhook to `/api/webhook`.
-5. Edit `SITE` at the top of `public/js/common.js` with your WhatsApp number and support email, and review `public/policies.html`.
-6. Test with Razorpay test keys: preview, payment, link, midnight lock, "Find my link", expired link, admin login.
+## Payments are not configured yet
 
-## Known limits
-Anyone with a gift link can view it. Uploads are anonymous (10 MB, image type and content checked) so add Cloudflare Turnstile / rate limiting before heavy traffic, and clean up orphan photos from unpaid drafts. Birthday template only; other occasions are "coming soon". Not security-reviewed or browser-tested.
+Razorpay integration remains in the code, but you must configure Razorpay credentials and webhook secrets before real checkout can work. Do not accept real orders or advertise payments as enabled until payment verification is tested. For now, use the local preview/demo flows.
 
-## Admin panel (`/admin`)
-Sign in with the admin account (the one whose id is `ADMIN_USER_ID`).
-- **Gifts**: revenue, search/filter, open a gift, change its song, extend by 30 days, expire now.
-- **Songs**: upload MP3/M4A/OGG (15 MB) or paste an https link, assign to templates, hide/show in the buyer picker, replace the audio file, delete.
-- **Templates**: turn a template on/off for new orders, set its price, pick the pre-selected song.
+## Deployment overview
 
-Buyers choose a song on the builder page (with a ▶ sample). It plays on the gift after the first tap, with a mute button, and pauses while the video plays. Hiding a song only removes it from the picker; deleting it silences it on existing gifts. Only use music you are licensed to use commercially.
+- Cloudflare Workers + static assets (configured in `wrangler.jsonc`)
+- Supabase database and private storage
+- Razorpay (future setup)
 
-## Gift flow (v5)
-- **Builder (`/birthday`)**: 6 steps (basics, cake + song, balloons, memories with captions, letter, PIN) → "crafting" screen → full-screen preview → pay sheet → link. No new SQL is needed for this; cake, captions and PIN live in the gift payload.
-- **Gift page**: cupid bow-and-arrow pull-and-release opening (drag the arrow back or tap the bow; the arrow bursts the heart, which drops, becomes a ball and floods pink into the reveal), heart-tree bloom, baking cake with wish and cut, balloons, polaroids on fairy lights, envelope with a typed letter, finale.
-- **PIN lock**: the PIN is hashed (PBKDF2) and never stored in plain text. Until the PIN is right the server sends no gift content (`/api/unlock`). 5 wrong tries lock the gift for 10 minutes. The sender sees the PIN once, after payment.
-- Deliberately not copied from the reference site: a fake "60% off" countdown and struck-through price. Add real coupons from admin if you want discounts.
+## Setup checklist
+
+1. Create a Supabase project.
+2. Run `schema.sql` and the migration files in the sequence documented in the original project setup notes, checking each migration against your project state.
+3. Configure the Supabase URL and API keys in Cloudflare Worker secrets.
+4. Configure Razorpay keys and webhook secret later, once you have an account.
+5. Set your support contact in `public/js/common.js`.
+6. Review and replace the privacy, terms, and refund policy text in `public/policies.html` before launch.
+7. Test all gift-builder previews, media uploads, gift-link access, PIN locking, admin flows, and payment flows before production.
+
+## Important
+
+- The source archive did not include a LICENSE file. Make sure you have permission to reuse and modify the original code for your intended commercial use.
+- This starter is not security-reviewed.
+- Use only music and media that you have rights to use commercially.
+- Do not commit `.env` files, secret keys, or private credentials.
+
+
+## Lovora premium UI
+
+The homepage loads `public/css/lovora-premium.css` as a visual override layer. This preserves the existing gift-builder and backend behavior while applying the Lovora cream, rose, editorial typography, rounded cards, and responsive styling. Razorpay remains configured separately and should not be enabled until credentials and webhook verification are available.
+
+
+## Cloudflare migration foundation (in progress)
+
+The target infrastructure is Cloudflare Workers + D1 + R2 + KV. This archive adds a D1 schema foundation and updated Wrangler bindings. **The existing worker.js still contains Supabase API/storage/auth calls and is not yet fully migrated. Do not deploy this as a production backend or delete your Supabase project until the Worker conversion and end-to-end tests are completed.**
+
+### Cloudflare resources to create
+
+- D1 database: `lovora-db` (binding `DB`)
+- R2 buckets: `lovora-media` (binding `MEDIA`) and `lovora-music` (binding `MUSIC`)
+- KV namespace: `lovora-sessions` (binding `SESSIONS`)
+- Workers static assets: `public/` (binding `ASSETS`)
+- Turnstile: optional, to add during security hardening
+- Razorpay: add secrets only after account setup and webhook verification
+
+Replace the placeholder D1 database ID and KV namespace ID in `wrangler.jsonc` with your Cloudflare resource IDs. The D1 schema is a starting migration and requires review before production.
+
+### Migration status
+
+- [x] Target Cloudflare bindings defined
+- [x] D1 schema foundation added
+- [x] Storage buckets and session KV bindings specified
+- [ ] Rewrite worker data access from Supabase REST to D1
+- [ ] Rewrite media/music storage operations from Supabase Storage to R2
+- [ ] Replace Supabase authentication with Lovora/Cloudflare session auth
+- [ ] Migrate admin authorization and rate limits
+- [ ] Validate Razorpay checkout, webhook and payment recovery flows
+- [ ] Remove Supabase dependencies/secrets from code and documentation
+- [ ] End-to-end security and functionality testing
