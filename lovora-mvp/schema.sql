@@ -1,0 +1,2 @@
+create table public.gifts (id uuid primary key, owner uuid not null references auth.users(id), name text not null, payload jsonb not null, plan text not null, amount integer not null, order_id text unique not null, payment_id text unique, status text not null default 'pending' check(status in ('pending','paid')), created_at timestamptz not null default now());
+alter table public.gifts enable row level security;
