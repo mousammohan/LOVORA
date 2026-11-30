@@ -1,0 +1,205 @@
+/* Device layout — shared across every LovNote page, loaded after its theme. */
+:root{--ln-gutter:clamp(12px,4vw,28px);--ln-hit:44px;--ln-l:env(safe-area-inset-left,0px);--ln-r:env(safe-area-inset-right,0px);--ln-t:env(safe-area-inset-top,0px);--ln-b:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:border-box}
+:where(body.site-page,body.wz,body.gf-builder,body.gf-recipient,body.gift-page,body.admin-page){min-width:0;max-width:100%}
+:where(body.site-page,body.wz,body.gf-builder,body.gf-recipient,body.gift-page,body.admin-page) :where(h1,h2,h3,h4,p,label,li){overflow-wrap:anywhere}
+:where(body.site-page,body.wz,body.gf-builder,body.admin-page) :where(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),textarea,select){min-inline-size:0;max-inline-size:100%;scroll-margin-block:76px 100px}
+:where(body.site-page,body.wz,body.gf-builder,body.admin-page) input[type=file]{width:100%;max-width:100%;overflow:hidden}
+:where(body.site-page,body.wz,body.gf-builder,body.admin-page) :where(button,audio,video,img,iframe){max-inline-size:100%}
+@media(hover:none) and (pointer:coarse){
+ body.site-page input:not([type=checkbox]):not([type=radio]):not([type=hidden]),body.site-page textarea,body.site-page select,
+ body.wz input:not(.sr):not([type=checkbox]):not([type=radio]):not([type=hidden]),body.wz textarea,body.wz select,
+ body.gf-builder input:not([type=checkbox]):not([type=radio]):not([type=hidden]),body.gf-builder textarea,body.gf-builder select,
+ body.admin-page input:not([type=checkbox]):not([type=radio]):not([type=hidden]),body.admin-page select,body.admin-page textarea{font-size:max(16px,1em)}
+}
+/* Storefront, recovery, account and policy pages */
+body.site-page .container{padding-left:max(var(--ln-gutter),var(--ln-l));padding-right:max(var(--ln-gutter),var(--ln-r))}
+body.site-page :is(.keepsake-hero>*,.keepsake-copy,.gift-start,.grid>*,.row>*,.occ>*,.order>*,.help-box>*){min-width:0}
+body.site-page .order{flex-wrap:wrap;gap:.65rem}
+body.site-page .order .meta{flex:1 1 11rem;overflow-wrap:anywhere}
+body.site-page .actions,body.site-page .linkbox{flex-wrap:wrap;min-width:0;gap:.6rem}
+body.site-page .actions>*,body.site-page .linkbox>*{min-width:0;max-width:100%}
+body.site-page .linkbox input{flex:1 1 10rem}
+body.site-page .actions button,body.site-page .actions .btn,body.site-page .linkbox button{min-height:44px;white-space:normal}
+body.site-page header.nav .nav-drawer{max-height:calc(100dvh - 90px - var(--ln-b));overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+body.site-page .modal{padding:max(10px,var(--ln-t)) max(10px,var(--ln-r)) max(10px,var(--ln-b)) max(10px,var(--ln-l));grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+body.site-page .modal iframe{width:min(100%,540px);height:100%;min-height:0;max-height:100%;aspect-ratio:auto}
+body.keepsake-home dialog.occasion-picker{width:min(calc(100% - 24px),28rem);max-width:100%;max-height:calc(100dvh - 20px - var(--ln-t) - var(--ln-b));overflow-y:auto;overscroll-behavior:auto}
+body.keepsake-home :is(.picker-shell,.picker-book,.picker-options,.picker-controls){min-width:0;max-width:100%}
+body.keepsake-home :is(.picker-page-arrow,.picker-close){min-width:44px;min-height:44px}
+body.keepsake-home :is(.picker-action,.gift-create-cta,.gift-start>a){min-height:44px;white-space:normal;overflow-wrap:anywhere}
+body.site-page>footer.site-footer{padding-bottom:max(1.25rem,var(--ln-b))}
+body.site-page>footer.site-footer .footer-inner>*{min-width:0}
+@media(max-width:380px){
+ body.keepsake-home .keepsake-hero{gap:1rem}
+ body.keepsake-home .gift-phone{gap:clamp(2px,1.5vw,6px);padding:5px;border-width:4px}
+ body.keepsake-home .gift-phone .phone-unwrap{font-size:.65rem;min-height:32px;padding:4px 2px}
+ body.keepsake-home .picker-options{padding-inline:.8rem}
+ body.site-page .occ{gap:8px}
+ body.site-page .occ a.card{padding:.35rem .35rem .65rem}
+ body.site-page .linkbox input{flex-basis:100%}
+}
+@media(max-height:520px) and (orientation:landscape){
+ body.keepsake-home dialog.occasion-picker{max-height:calc(100dvh - 12px - var(--ln-t) - var(--ln-b))}
+ body.keepsake-home .picker-shell{padding:.65rem .85rem}
+ body.keepsake-home .picker-options .picker-card .occasion-art.minimal-art{width:min(100%,138px)}
+}
+/* Birthday builder and checkout */
+body.wz #wrap{padding-left:max(var(--ln-gutter),var(--ln-l));padding-right:max(var(--ln-gutter),var(--ln-r))}
+body.wz :is(#gift,#gift .step,.top>*,.pcard,.rrow,.song,.pcard input,.rrow input,.song span){min-width:0}
+body.wz .top .home,body.wz .top #back{flex:none}
+body.wz .bar{padding-left:max(var(--ln-gutter),var(--ln-l));padding-right:max(var(--ln-gutter),var(--ln-r))}
+body.wz .bar .go{min-height:44px;max-width:min(100%,480px);white-space:normal}
+body.wz .pcard .rm,body.wz .song .play{min-width:44px;min-height:44px}
+body.wz .over:not([hidden]){height:100vh;height:100dvh;max-height:100dvh;overscroll-behavior:contain}
+body.wz #prev:not([hidden]){grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);overflow:hidden}
+body.wz #prev #frame{min-width:0;min-height:0;width:100%;height:100%;aspect-ratio:auto}
+body.wz #prev .ptop{padding-left:max(8px,var(--ln-l));padding-right:max(8px,var(--ln-r))}
+body.wz #prev .ptop button{min-height:44px;max-width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere}
+body.wz #sheet:not([hidden]){padding-top:var(--ln-t);padding-left:var(--ln-l);padding-right:var(--ln-r);overflow:hidden}
+body.wz #sheet .panel{max-height:100%;min-width:0;width:min(100%,480px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+body.wz #sheet .sh>*{min-width:0;overflow-wrap:anywhere}
+body.wz #sheet #pay{min-height:44px;white-space:normal;overflow-wrap:anywhere}
+body.wz #done:not([hidden]),body.wz #craft:not([hidden]){overflow-y:auto;align-items:safe center;padding:max(14px,var(--ln-t)) max(14px,var(--ln-r)) max(14px,var(--ln-b)) max(14px,var(--ln-l))}
+body.wz #done .card,body.wz #craft .cardc{width:min(100%,460px);min-width:0}
+body.wz #done .linkbox,body.wz #done .acts{flex-wrap:wrap;min-width:0}
+body.wz #done .linkbox input{min-width:0;flex:1 1 10rem}
+body.wz #done .acts>*{min-width:0;white-space:normal;overflow-wrap:anywhere}
+@supports selector(body:has(#prev)){
+ html:has(body.wz .over:not([hidden])){overflow:hidden;overscroll-behavior:none}
+ body.wz:has(.over:not([hidden])){overflow:hidden}
+ body.wz #wrap:has(input:not([type=checkbox]):not([type=radio]):not([type=file]):not(.sr):focus,textarea:focus,select:focus) .bar{position:static;margin-top:auto}
+}
+@media(max-width:380px){
+ body.wz .pcard{gap:7px;padding:7px}
+ body.wz .pcard img{width:52px;height:52px}
+ body.wz .rrow{gap:6px}
+ body.wz .rrow i{width:28px;height:28px}
+ body.wz .rrow small{width:32px}
+ body.wz #prev .ptop{gap:4px}
+ body.wz #prev .ptop button{font-size:.72rem;padding-inline:5px}
+ body.wz #sheet .panel{padding-inline:14px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ body.wz .bar{position:static;margin-top:auto}
+ body.wz .step{padding-bottom:20px}
+}
+/* Girlfriend builder, preview and checkout */
+body.gf-builder .gf-top{padding-left:max(var(--ln-gutter),var(--ln-l));padding-right:max(var(--ln-gutter),var(--ln-r))}
+body.gf-builder .gf-top>a,body.gf-builder .gf-top>button{flex-shrink:0;min-height:44px}
+body.gf-builder :is(.gf-top>strong,.gf-wrap,.gf-step,.gf-step>*,.gf-row>*,.gf-review-gift,.gf-review-actions,.gf-photo-grid>*,.gf-step2-copy,.gf-step4-selected-row>span){min-width:0;overflow-wrap:anywhere}
+body.gf-builder .gf-actions>*,body.gf-builder .gf-review-actions>*,body.gf-builder .gf-row>a{min-height:44px;min-width:0;white-space:normal;overflow-wrap:anywhere}
+body.gf-builder .gf-choice,body.gf-builder .gf-step4-reason{min-width:0;overflow-wrap:anywhere}
+body.gf-builder .gf-step4-selected-row button{min-width:44px;min-height:44px;flex-basis:44px}
+body.gf-builder .gf-pin-cells{min-width:0;max-width:100%}
+body.gf-builder .gf-preview:not([hidden]){grid-template-columns:minmax(0,1fr)}
+body.gf-builder .gf-preview iframe{min-width:0;min-height:0}
+body.gf-builder .gf-preview-bar{min-width:0}
+body.gf-builder .gf-preview-bar button{min-height:44px}
+body.gf-builder .gf-preview-bar #gf-checkout{max-width:100%}
+body.gf-builder .gf-order-overlay{grid-template-rows:minmax(0,1fr)}
+body.gf-builder .gf-order-overlay .gf-order-dialog{min-height:0;max-height:100%;overflow-y:auto}
+body.gf-builder .gf-order-overlay .gf-order-total strong{overflow-wrap:anywhere;min-width:0}
+@supports selector(body:has(input:focus)){
+ body.gf-builder:has(.gf-wrap input:not([type=checkbox]):not([type=radio]):not([type=file]):focus,.gf-wrap textarea:focus,.gf-wrap select:focus) .gf-step .gf-actions,
+ body.gf-builder:has(.gf-wrap input:not([type=checkbox]):not([type=radio]):not([type=file]):focus,.gf-wrap textarea:focus,.gf-wrap select:focus) .gf-step:is([data-step="4"],[data-step="5"],[data-step="6"],[data-step="7"]) .gf-actions{position:static}
+}
+@media(max-width:380px){
+ body.gf-builder .gf-top{gap:7px}
+ body.gf-builder .gf-top .gf-draft-new{padding:.3rem .45rem;font-size:.7rem}
+ body.gf-builder .gf-step[data-step="2"] .gf-step2-options:not(.gf-step2-vibe){grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.gf-builder .gf-step4-suggestions{gap:6px}
+ body.gf-builder .gf-step4-reason{padding:.5rem .4rem;gap:.25rem}
+ body.gf-builder .gf-step4-custom .gf-primary{min-width:58px;padding-inline:8px}
+ body.gf-builder .gf-preview .gf-preview-bar{gap:4px;padding-inline:6px}
+ body.gf-builder .gf-preview-bar #gf-edit{padding-inline:7px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ body.gf-builder .gf-step .gf-actions,body.gf-builder .gf-step:is([data-step="4"],[data-step="5"],[data-step="6"],[data-step="7"]) .gf-actions{position:static}
+}
+/* Both recipient experiences: keep animation geometry and natural document scrolling */
+body.gift-page #app>.page,body.gf-recipient .gf-scene{min-width:0}
+body.gift-page #app .page.letter .note{max-width:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+body.gift-page #app .page.letter .note #lt{overflow-wrap:anywhere}
+body.gift-page #app .digits,body.gf-recipient .gf-lock-input{max-width:100%;min-width:0}
+body.gift-page #app .page .cta,body.gf-recipient .gf-gift .gf-primary{min-height:44px;white-space:normal;overflow-wrap:anywhere}
+body.gf-recipient .gf-controls{padding-left:max(12px,var(--ln-l));padding-right:max(12px,var(--ln-r))}
+body.gf-recipient .gf-gift .gf-controls button{min-height:44px}
+body.gf-recipient :is(.gf-paper,.gf-letter-wrap,.gf-letter,.gf-gallery,.gf-puzzle,.gf-final-card,.gf-final-checkout){min-width:0;max-width:100%;overflow-wrap:anywhere}
+body.gf-recipient.gf-museum-room .gf-gift,body.gf-recipient.gf-door-scene .gf-gift,body.gf-recipient.gf-museum-room .gf-scene,body.gf-recipient.gf-door-scene .gf-scene{height:auto;max-height:none;overflow:visible}
+body.gf-recipient .gf-lock-screen{min-height:100vh;min-height:100dvh;height:auto}
+body.gf-recipient .gf-lock-digits span{min-width:0}
+body.gf-recipient .gf-note-wall .gf-note-card,body.gf-recipient .gf-note-wall .gf-note-inner{min-width:0;max-width:100%}
+body.gf-recipient .gf-final-checkout .gf-primary{width:100%;white-space:normal}
+@media(max-width:380px){
+ body.gf-recipient .gf-controls #gf-back{padding-inline:9px}
+ body.gf-recipient .gf-lock-screen{padding-inline:14px}
+ body.gf-recipient .gf-lock-digits{gap:5px}
+ body.gf-recipient .gf-lock-digits span{border-radius:10px}
+ body.gf-recipient .gf-note-wall .gf-room-grid{gap:7px}
+ body.gf-recipient .gf-note-front,body.gf-recipient .gf-note-back{padding:8px}
+ body.gf-recipient .gf-final-progress{gap:4px;padding-inline:6px}
+ body.gift-page #app .page.letter .note{padding-inline:15px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ body.gf-recipient .gf-lock-screen{justify-content:flex-start;padding-top:calc(56px + var(--ln-t))}
+ body.gf-recipient.gf-couple-scene .gf-intro-first{min-height:100dvh;padding-top:calc(56px + var(--ln-t))}
+ body.gf-recipient.gf-couple-scene .gf-intro-couple .gf-script{font-size:clamp(1.8rem,8svh,3rem)}
+ body.gf-recipient.gf-couple-scene .gf-intro-art .gf-couple{max-height:42svh}
+ body.gf-recipient.gf-archery-scene .gf-archery-stage{min-height:280px;height:100svh}
+ body.gf-recipient.gf-archery-scene .gf-archery-stage .gf-bow{top:60%;width:clamp(58px,21svh,78px)}
+ body.gf-recipient.gf-tree-scene .gf-tree-stage{height:100svh;min-height:280px}
+ body.gf-recipient.gf-tree-scene .gf-tree-copy{gap:5px}
+ body.gift-page:not(.cinematic) #app{justify-content:flex-start}
+ body.gift-page #app .page.letter .note{min-height:0;max-height:55dvh}
+}
+/* Admin: retain mobile drawer/cards and prevent tables widening the whole page. */
+body.admin-page :is(.workspace-main,.workspace-content,.panel,.metric,.grid2>*,.stats>*,.quick-grid>*){min-width:0}
+body.admin-page .workspace-content{max-width:1600px;width:100%;padding-left:max(clamp(12px,3vw,40px),var(--ln-l));padding-right:max(clamp(12px,3vw,40px),var(--ln-r))}
+body.admin-page .sidebar{overflow-y:auto;overscroll-behavior:contain}
+body.admin-page .topbar{gap:8px;flex-wrap:wrap}
+body.admin-page .topbar>*{min-width:0}
+body.admin-page .topbar-actions button,body.admin-page .tabs button,body.admin-page .mini{min-height:44px}
+body.admin-page .filters{flex-wrap:wrap}
+body.admin-page .filters>div{min-width:0;flex:1 1 130px}
+body.admin-page .filters input,body.admin-page .filters select{min-width:0;width:100%}
+body.admin-page .song audio{width:100%;max-width:100%}
+body.admin-page .activity-chart{gap:clamp(1px,.4vw,5px)}
+body.admin-page .recent-info,body.admin-page .recent-amount{min-width:0;overflow-wrap:anywhere}
+body.admin-page .login-shell,body.admin-page .login-main,body.admin-page .login-card{min-width:0}
+@media(min-width:761px) and (max-width:1100px){
+ body.admin-page .workspace{grid-template-columns:clamp(176px,22vw,224px) minmax(0,1fr)}
+ body.admin-page .login-shell{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+ body.admin-page .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.admin-page .grid2{grid-template-columns:minmax(0,1fr)}
+ body.admin-page .gift-panel .scroll{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+}
+@media(min-width:1101px){
+ body.admin-page .stats{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+}
+@media(max-width:760px){
+ body.admin-page .mobile-header{padding-left:max(12px,var(--ln-l));padding-right:max(12px,var(--ln-r))}
+ body.admin-page .workspace-content{padding-left:max(12px,var(--ln-l));padding-right:max(12px,var(--ln-r))}
+ body.admin-page .filters>div{flex:1 1 100%}
+ body.admin-page .topbar-actions{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-start}
+ body.admin-page .gift-panel td.gift-actions{min-width:0}
+ body.admin-page .gift-panel td.gift-actions>*{min-width:0;max-width:100%;white-space:normal}
+}
+@media(max-width:350px){
+ body.admin-page .metric{padding:.65rem}
+ body.admin-page .stats,body.admin-page .quick-grid{gap:6px}
+ body.admin-page .quick-grid{grid-template-columns:minmax(0,1fr)}
+ body.admin-page .gift-panel tr{gap:.5rem;padding:.65rem}
+}
+@media(max-height:500px) and (orientation:landscape){
+ body.admin-page .login-main{min-height:0}
+ body.admin-page .login-card{padding-block:.75rem}
+ body.admin-page .sidebar{padding-block:12px;gap:12px}
+}
+
+/* Smoothness: preserve the visuals, avoid expensive offscreen paint work, and don't force smooth scrolling on scene resets. */
+body.keepsake-home :is(.home-how,.home-faq,.birthday-callout,.recovery-callout){content-visibility:auto;contain-intrinsic-size:auto 320px}
+body.gf-recipient .gf-piece{transition:box-shadow .18s ease,outline-color .18s ease}
+body.wz #sheet .panel,body.gf-builder .gf-order-dialog,body.gf-recipient .gf-letter,body.gift-page .note{-webkit-overflow-scrolling:touch}
+@media (hover:none) and (pointer:coarse){body.gf-builder .gf-order-overlay{backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}}
+@media(prefers-reduced-motion:reduce){body.gf-recipient .gf-piece{transition:none}}

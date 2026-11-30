@@ -1,0 +1,142 @@
+/* LovNote responsive layer: mobile first, loaded after the existing theme. */
+:root{--screen-gutter:clamp(.75rem,4vw,1.5rem);--control-inset:clamp(.75rem,3vw,1.25rem);--touch-size:2.75rem;--site-max:69rem;--gift-max:34rem}
+*,*::before,*::after{box-sizing:border-box}
+body{max-inline-size:100%}
+img,video,iframe{max-width:100%;max-inline-size:100%}
+:where(img,video){height:auto}
+iframe:not(#frame){height:auto;aspect-ratio:16/9}
+button,input,textarea,select{max-inline-size:100%}
+button,a.btn{min-block-size:var(--touch-size)}
+input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not(.sr),select,textarea{min-inline-size:0}
+:where(.site-page,.wz,.admin-page) :where(h1,h2,h3,p,li,label,.meta,.hint,.song span){overflow-wrap:anywhere}
+
+/* Screen-relative controls: independent of the centered gift content column. */
+body.gift-page #app > .back,body.gift-page > .mute{position:fixed;top:calc(var(--control-inset) + env(safe-area-inset-top,0px));margin:0;min-width:var(--touch-size);min-height:var(--touch-size);height:var(--touch-size);display:inline-flex;align-items:center;justify-content:center;line-height:1.15}
+body.gift-page #app > .back{left:calc(var(--control-inset) + env(safe-area-inset-left,0px));right:auto;z-index:8;padding:0 .9rem;font-size:clamp(.8rem,2.8vw,.95rem);white-space:nowrap}
+body.gift-page > .mute{right:calc(var(--control-inset) + env(safe-area-inset-right,0px));left:auto;width:var(--touch-size);padding:0}
+body.gift-page #app{width:100%;min-width:0;padding-inline:max(var(--screen-gutter),env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))}
+body.gift-page:not(.cinematic) #app{max-width:var(--gift-max);min-height:100vh;min-height:100dvh;height:auto;padding-top:calc(var(--control-inset) + var(--touch-size) + .75rem + env(safe-area-inset-top,0px))}
+body.gift-page #app > .page{min-width:0;max-width:100%;overflow-wrap:anywhere}
+body.gift-page #app .page h2{font-size:clamp(1.6rem,5.5vw,2.25rem)}
+body.gift-page #app .page p:not(.tapnext):not(.kicker){font-size:clamp(.9rem,3.6vw,1.05rem)}
+body.gift-page #app .page .cta{min-height:var(--touch-size);max-width:100%;padding-inline:clamp(.9rem,5vw,2rem);white-space:normal}
+body.gift-page #app .page .pager button{min-width:var(--touch-size);min-height:var(--touch-size)}
+body.gift-page #app .page .pager{max-width:100%;flex-wrap:wrap}
+body.gift-page #app .page.video video{width:100%;height:auto;max-height:60dvh;object-fit:contain}
+body.gift-page #app .page.memories .pol img{width:100%;height:auto;max-height:50dvh;object-fit:contain}
+body.gift-page #app .page.letter .letter-shell{width:100%;max-width:100%}
+body.gift-page #app .page.letter .note{max-width:100%;overflow-wrap:anywhere}
+body.gift-page #app .page.letter>.envelope{max-width:100%}
+body.gift-page #app .page.cake .cakewrap{width:min(100%,19rem,48dvh)}
+body.gift-page #app .page.cake .cakefoot{min-height:0}
+body.gift-page #app .page.finale .finale-cat-wrap > .finale-cat{height:100%;width:100%;object-fit:contain}
+body.gift-page.finalepage #app{min-height:100vh;min-height:100dvh;padding-bottom:max(.5rem,env(safe-area-inset-bottom,0px))}
+body.gift-page.finalepage #app > .gift-footer{margin-top:0}
+body.gift-page #app .page.finale .finale-actions{max-width:100%}
+body.gift-page #app .page.finale .finale-actions > button{padding-inline:.3rem;font-size:clamp(.625rem,2.7vw,.75rem);white-space:normal}
+body.gift-page #app .digits{gap:clamp(.25rem,2vw,.6rem);max-width:100%}
+body.gift-page #app .digits i{min-width:0;flex:0 1 3rem}
+
+/* Builder: narrow form and full viewport preview with a dedicated toolbar row. */
+body.wz #wrap{width:100%;max-width:36rem;padding-inline:var(--screen-gutter)}
+body.wz h1{font-size:clamp(1.65rem,6vw,2.25rem)}
+body.wz h2{font-size:clamp(1.2rem,4vw,1.5rem)}
+body.wz .top button,body.wz .top .home,body.wz .pcard .rm,body.wz .song .play,body.wz .sh button{min-width:var(--touch-size);min-height:var(--touch-size);flex-shrink:0}
+body.wz .two,body.wz .chips{grid-template-columns:minmax(0,1fr)}
+body.wz .two>*,body.wz .chips>*,body.wz .pcard input,body.wz .rrow input,body.wz .song span,body.wz .linkbox input{min-width:0}
+body.wz .digits{gap:clamp(.25rem,1.8vw,.625rem)}
+body.wz .digits i{flex:0 1 3.4rem;min-width:0;width:auto}
+body.wz .panel{max-height:100dvh;overflow-y:auto;overscroll-behavior:contain}
+body.wz .craft{overflow-y:auto}
+body.wz #prev{width:100%;height:100%;height:100dvh;grid-template-rows:auto minmax(0,1fr)}
+body.wz #prev #frame{width:100%;height:100%;aspect-ratio:auto;min-height:0}
+body.wz #prev .ptop{padding-inline:max(.5rem,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));gap:.25rem}
+body.wz #prev .ptop button{font-size:clamp(.625rem,2.7vw,.75rem);padding-inline:.35rem}
+body.wz #prev .ptop .pill{padding-inline:.45rem}
+
+/* Storefront, account and recovery. */
+body.site-page .container{width:100%;max-width:var(--site-max);padding-inline:var(--screen-gutter)}
+body.site-page .container.narrow{max-width:47.5rem}
+body.site-page header.nav .container{height:auto;min-height:var(--touch-size);flex-wrap:wrap;gap:.25rem .5rem;padding-block:.5rem}
+body.site-page .menu{min-width:0;max-width:100%;gap:.25rem}
+body.site-page .menu a,body.site-page .logo{display:inline-flex;align-items:center;min-height:var(--touch-size)}
+body.site-page .menu a{padding:.35rem .6rem;font-size:.8rem}
+body.site-page h1{font-size:clamp(2rem,7vw,4.875rem)}
+body.site-page h2{font-size:clamp(1.5rem,4vw,2.375rem)}
+body.site-page .hero{padding-block:clamp(2.5rem,7vw,5.5rem)}
+body.site-page section{margin-block:clamp(2rem,6vw,4.375rem)}
+body.site-page .hero2{grid-template-columns:minmax(0,1fr);gap:1.5rem;padding:1.5rem 1rem!important}
+body.site-page .hero2 h1{font-size:clamp(2rem,6vw,4rem)}
+body.site-page .grid,body.site-page .row{grid-template-columns:minmax(0,1fr)}
+body.site-page .occ{grid-template-columns:repeat(2,minmax(0,1fr));gap:.625rem}
+body.site-page .grid>*,body.site-page .row>*,body.site-page .occ>*,body.site-page .hero2>*{min-width:0}
+body.site-page .card{padding:clamp(.875rem,4vw,1.625rem)}
+body.site-page .occ a.card{padding:.5rem .5rem 1rem}
+body.site-page .occ .art strong{font-size:clamp(.875rem,3.7vw,1.5rem)}
+body.site-page .occ .card p{min-height:0;overflow-wrap:anywhere}
+body.site-page .cta-row input,body.site-page .order .meta,body.site-page .linkbox input{min-width:0}
+body.site-page .linkbox{flex-wrap:wrap}
+body.site-page .linkbox input{flex:1 1 10rem}
+body.site-page .chips{padding-inline:var(--screen-gutter)}
+body.site-page .chips a{min-height:var(--touch-size);display:inline-flex;align-items:center}
+body.site-page .modal iframe{height:min(92dvh,53.75rem);aspect-ratio:auto}
+body.site-page #status iframe{width:100%;height:auto;aspect-ratio:9/16;max-height:80dvh}
+
+/* Admin: tables scroll within their own wrapper, not the page. */
+body.admin-page{width:100%;max-width:65rem;padding:var(--screen-gutter)}
+body.admin-page .panel{padding:clamp(.75rem,3vw,1.25rem);min-width:0}
+body.admin-page .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+body.admin-page .stats div{min-width:0;padding:.75rem;overflow-wrap:anywhere}
+body.admin-page .grid2{grid-template-columns:minmax(0,1fr)}
+body.admin-page .bar input,body.admin-page .bar select{min-width:0;flex:1 1 100%}
+body.admin-page .scroll{max-width:100%;overflow-x:auto}
+body.admin-page .song{grid-template-columns:minmax(0,1fr);gap:.5rem}
+body.admin-page .song audio{width:100%;max-width:100%;min-height:var(--touch-size)}
+body.admin-page .tabs button,body.admin-page .mini{min-height:var(--touch-size);min-width:var(--touch-size)}
+
+@media(min-width:480px){
+  body.wz .two,body.wz .chips{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body.wz #lchips{grid-template-columns:minmax(0,1fr)}
+  body.wz #prev .ptop{gap:.5rem;padding-inline:max(1rem,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))}
+  body.wz #prev .ptop button{padding-inline:.85rem}
+  body.site-page .grid,body.site-page .row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body.admin-page .grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body.admin-page .bar input,body.admin-page .bar select{flex:1 1 10rem}
+  body.admin-page .song{grid-template-columns:minmax(0,1fr) auto}
+}
+@media(min-width:768px){
+  :root{--screen-gutter:1.5rem;--control-inset:1.25rem;--gift-max:38rem}
+  body.gift-page #app .page.letter{max-width:32rem}
+  body.gift-page #app .page.letter .letter-shell{max-width:32rem}
+  body.site-page .menu a{font-size:.9rem;padding-inline:.8rem}
+  body.site-page .occ{grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+  body.admin-page .stats{grid-template-columns:repeat(auto-fit,minmax(10rem,1fr))}
+}
+@media(min-width:1024px){
+  :root{--screen-gutter:2rem;--control-inset:1.5rem;--gift-max:40rem}
+  body.site-page .hero2{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:2rem;padding:3rem 2rem!important}
+  body.site-page .grid{grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}
+  body.site-page .occ{grid-template-columns:repeat(4,minmax(0,1fr))}
+  body.site-page header.nav .container{flex-wrap:nowrap}
+}
+@media(min-width:1200px){
+  :root{--screen-gutter:2.25rem;--control-inset:1.75rem;--gift-max:42rem}
+  body.site-page .hero2{padding:4rem 2.5rem!important}
+}
+@media(min-width:1440px){
+  :root{--site-max:78rem;--control-inset:2rem}
+  body.gift-page #app .page.finale .finale-actions{max-width:25rem}
+}
+@media(max-height:600px){
+  body.gift-page:not(.cinematic) #app{padding-top:calc(var(--control-inset) + var(--touch-size) + .3rem + env(safe-area-inset-top,0px));padding-bottom:1rem;justify-content:flex-start}
+  body.gift-page #app .page.cake .cakewrap{width:min(100%,16rem,42dvh);margin-block:.4rem}
+  body.gift-page #app .page.cake h2{font-size:clamp(1.3rem,4.6dvh,1.85rem)}
+  body.gift-page #app .page.cake .cakefoot{min-height:0}
+  body.gift-page #app .page.letter .note{min-height:0;max-height:58dvh}
+  body.gift-page #app .page.video video{max-height:48dvh}
+}
+@media(max-height:480px) and (orientation:landscape){
+  :root{--control-inset:.5rem}
+  body.gift-page #app .page.cake .cakewrap{width:min(100%,13rem,37dvh)}
+  body.gift-page #app .page.cake .cakefoot .cta{margin-top:.35rem}
+}
