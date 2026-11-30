@@ -1,3 +1,4 @@
+
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "lovora",
@@ -5,21 +6,19 @@
   "compatibility_date": "2026-11-24",
   "compatibility_flags": ["nodejs_compat"],
   "keep_vars": true,
-
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
     "run_worker_first": ["/api/*", "/g/*"]
   },
-
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "lovora-db",
-      "database_id": "3ee114ff-b603-4232-a370-4b59819264bf"
+      "database_id": "YOUR_D1_DATABASE_ID",
+      "migrations_dir": "d1/migrations"
     }
   ],
-
   "r2_buckets": [
     {
       "binding": "MEDIA",
@@ -27,14 +26,13 @@
     },
     {
       "binding": "MUSIC",
-      "bucket_name": "lovora-music"
+      "bucket_name": "lovora-audio"
     }
   ],
-
   "kv_namespaces": [
     {
       "binding": "SESSIONS",
-      "id": "9f6ff306c9204cb2931f0c7f2cb0eb0a"
+      "id": "8be80f97157f4fc68d5f872978c550ca"
     }
   ]
 }
