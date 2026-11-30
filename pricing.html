@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fff1f4">
+<title>Pricing — LoveNote</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap">
+<link rel="stylesheet" href="/css/main.css?v=blush-1"></head><body>
+<div id="site-header"></div>
+<main class="container"><div class="page-head"><h1 style="font-size:clamp(36px,6vw,56px)">Choose your gift</h1><p>One-time price. Your gift link works for as long as the service runs.</p></div>
+<section><div class="grid" id="plans"></div></section></main>
+<div id="site-footer"></div>
+<script src="/js/common.js"></script>
+<script>
+const plans=[['basic','Basic',99,['5 photos','Personal letter','Interactive surprise']],['premium','Premium',199,['20 photos','Video message','Interactive surprise'],'Popular'],['luxury','Luxury',399,['20 photos','Video message','No LoveNote branding']]];
+document.getElementById('plans').innerHTML=plans.map(([id,n,p,f,b])=>`<div class="card plan">${b?`<span class="badge">${b}</span>`:''}<h3>${n}</h3><div class="price">₹${p}</div><ul>${f.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn" href="/create?plan=${id}">Choose ${n}</a></div>`).join('');
+</script></body></html>
